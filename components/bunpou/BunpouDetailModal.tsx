@@ -2,7 +2,8 @@
 
 import { BunpouDictionaryEntry } from "@/types";
 import clsx from "clsx";
-import { useState, useEffect } from "react";
+import { useState } from "react";
+import { useModalAccessibility } from "@/hooks/useModalAccessibility";
 
 interface BunpouDetailModalProps {
   entry: BunpouDictionaryEntry | null;
@@ -18,12 +19,7 @@ const LEVEL_COLOR = {
 export function BunpouDetailModal({ entry, onClose }: BunpouDetailModalProps) {
   const [activeTab,    setActiveTab]    = useState<"explanation" | "examples">("explanation");
   const [playingIndex, setPlayingIndex] = useState<number | null>(null);
-
-  useEffect(() => {
-    const fn = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
-    window.addEventListener("keydown", fn);
-    return () => window.removeEventListener("keydown", fn);
-  }, [onClose]);
+  const dialogRef = useModalAccessibility(onClose, !!entry);
 
   if (!entry) return null;
 
@@ -43,10 +39,15 @@ export function BunpouDetailModal({ entry, onClose }: BunpouDetailModalProps) {
   return (
     <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-6 overflow-hidden">
       {/* Backdrop */}
-      <div className="fixed inset-0 bg-black/40 backdrop-blur-sm" onClick={onClose} />
+      <div className="fixed inset-0 bg-black/40 backdrop-blur-sm" aria-hidden="true" />
 
       {/* Modal */}
       <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="bunpou-detail-title"
+        tabIndex={-1}
         className="relative w-full max-w-2xl rounded-t-2xl sm:rounded-2xl overflow-hidden z-10 flex flex-col max-h-[92svh] sm:max-h-[90svh] animate-slide-up sm:animate-fade-up rpg-scroll"
         style={{
           background: "#ffffff",
@@ -74,7 +75,7 @@ export function BunpouDetailModal({ entry, onClose }: BunpouDetailModalProps) {
           <button
             onClick={onClose}
             aria-label="Tutup detail bunpou"
-            className="rpg-btn-red absolute top-3 right-3 sm:top-4 sm:right-4 w-9 h-9 flex items-center justify-center text-sm font-black z-10 touch-manipulation rounded-xl"
+            className="rpg-btn-red absolute top-3 right-3 sm:top-4 sm:right-4 min-w-11 min-h-11 flex items-center justify-center text-sm font-black z-10 touch-manipulation rounded-xl"
           >✕</button>
 
           <div className="space-y-3 pr-10">
@@ -96,6 +97,7 @@ export function BunpouDetailModal({ entry, onClose }: BunpouDetailModalProps) {
 
             {/* Pattern */}
             <h2
+              id="bunpou-detail-title"
               className="text-2xl sm:text-3xl font-black text-slate-800 leading-tight"
               style={{ fontFamily: "var(--font-jp)" }}
             >
@@ -126,7 +128,7 @@ export function BunpouDetailModal({ entry, onClose }: BunpouDetailModalProps) {
               key={t.id}
               onClick={() => setActiveTab(t.id)}
               className={clsx(
-                "px-4 py-3 text-xs font-black transition-all cursor-pointer shrink-0 touch-manipulation border-b-2",
+                "px-4 py-3 text-xs font-black transition-all cursor-pointer shrink-0 touch-manipulation border-b-2 min-h-11",
                 activeTab === t.id
                   ? "border-green-500 text-green-600 bg-green-50"
                   : "border-transparent text-slate-400 hover:text-slate-600"

@@ -32,23 +32,25 @@ export function KanjiFilterBar({
           onChange={(e) => onSearchChange(e.target.value)}
           placeholder="Cari Kanji, Hiragana, Romaji, atau Arti..."
           aria-label="Cari kanji"
-          className="w-full pl-9 pr-10 py-3 text-xs sm:text-sm font-bold outline-none transition-all dm-text-primary"
+          className="w-full pl-9 pr-10 py-3 text-xs sm:text-sm font-bold transition-all dm-text-primary"
           style={{
             background: "var(--bg-surface2, #f9fafb)",
             border: "2px solid var(--border-base, #e5e7eb)",
             borderRadius: 10,
             minHeight: "44px",
           }}
-          onFocus={(e) => (e.currentTarget.style.borderColor = "#1cb0f6")}
+          onFocus={(e) => (e.currentTarget.style.borderColor = "#6b3f25")}
           onBlur={(e)  => (e.currentTarget.style.borderColor = "var(--border-base, #e5e7eb)")}
         />
         {searchQuery && (
           <button
             onClick={() => onSearchChange("")}
-            className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center text-slate-400 hover:text-slate-600 cursor-pointer touch-manipulation transition-colors"
+            type="button"
+            aria-label="Hapus pencarian"
+            className="absolute right-2 top-1/2 -translate-y-1/2 min-w-11 min-h-11 flex items-center justify-center text-slate-400 hover:text-slate-600 cursor-pointer touch-manipulation transition-colors"
             style={{
-              background: "#f3f4f6",
-              border: "1px solid #e5e7eb",
+              background: "var(--bg-surface3)",
+              border: "1px solid var(--border-base)",
               borderRadius: 8,
             }}
           >
@@ -68,15 +70,15 @@ export function KanjiFilterBar({
             </span>
             {(["ALL", "N5", "N4", "N3"] as const).map((lvl) => {
               const active = selectedLevel === lvl;
-              const accentMap = { ALL: "#1cb0f6", N5: "#58cc02", N4: "#1cb0f6", N3: "#a855f7" };
-              const bottomMap = { ALL: "#0490c8", N5: "#46a302", N4: "#0490c8", N3: "#7e22ce" };
+              const accentMap = { ALL: "#0c638a", N5: "#3c741e", N4: "#0c638a", N3: "#7132a0" };
+              const bottomMap = { ALL: "#08435e", N5: "#285014", N4: "#08435e", N3: "#4e2370" };
               const accent = accentMap[lvl];
               const bottom = bottomMap[lvl];
               return (
                 <button
                   key={lvl}
                   onClick={() => onLevelChange(lvl)}
-                  className="px-3 py-2 text-xs font-black transition-all cursor-pointer touch-manipulation min-h-[36px]"
+                  className="px-3 py-2 text-xs font-black transition-all cursor-pointer touch-manipulation min-h-11"
                   style={{
                     background: active ? accent : "var(--bg-surface3, #f3f4f6)",
                     border: `2px solid ${active ? accent : "var(--border-base, #e5e7eb)"}`,
@@ -99,16 +101,16 @@ export function KanjiFilterBar({
               TIPE:
             </span>
             {([
-              { id: "ALL",      label: "Semua", accent: "#1cb0f6", bottom: "#0490c8" },
-              { id: "SINGLE",   label: "1字",   accent: "#ffc800", bottom: "#c49800" },
-              { id: "COMPOUND", label: "2+字",  accent: "#ce82ff", bottom: "#9333ea" },
+              { id: "ALL",      label: "Semua", accent: "#0c638a", bottom: "#08435e" },
+              { id: "SINGLE",   label: "1字",   accent: "#7a5a00", bottom: "#5b4100" },
+              { id: "COMPOUND", label: "2+字",  accent: "#7132a0", bottom: "#4e2370" },
             ] as const).map((t) => {
               const active = selectedType === t.id;
               return (
                 <button
                   key={t.id}
                   onClick={() => onTypeChange(t.id)}
-                  className="px-3 py-2 text-xs font-black transition-all cursor-pointer touch-manipulation min-h-[36px]"
+                  className="px-3 py-2 text-xs font-black transition-all cursor-pointer touch-manipulation min-h-11"
                   style={{
                     background: active ? t.accent : "var(--bg-surface3, #f3f4f6)",
                     border: `2px solid ${active ? t.accent : "var(--border-base, #e5e7eb)"}`,
@@ -135,7 +137,7 @@ export function KanjiFilterBar({
           {hasActiveFilters && (
             <button
               onClick={() => { onSearchChange(""); onLevelChange("ALL"); onTypeChange("ALL"); }}
-              className="rpg-btn-red px-3 py-2 text-xs touch-manipulation min-h-[36px] font-black"
+              className="rpg-btn-red px-3 py-2 text-xs touch-manipulation min-h-11 font-black"
             >
               RESET
             </button>

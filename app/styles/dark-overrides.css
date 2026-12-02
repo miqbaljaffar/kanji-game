@@ -12,9 +12,9 @@ html.dark .rpg-box {
   color: var(--text-primary);
 }
 html.dark .rpg-box-gold {
-  background: #1e1a0a;
-  border-color: #c49800;
-  border-bottom-color: #8a6a00;
+  background: #30271f;
+  border-color: #a77a4f;
+  border-bottom-color: #795839;
 }
 html.dark .rpg-btn {
   background: var(--bg-surface2);
@@ -26,6 +26,14 @@ html.dark .rpg-btn:hover:not(:disabled) {
   background: var(--bg-surface3);
   border-color: var(--border-strong);
 }
+html.dark .rpg-btn-primary {
+  background: #8b5a3c;
+  border-color: #8b5a3c;
+  border-bottom-color: #5c3926;
+}
+html.dark .rpg-btn-primary:hover:not(:disabled) {
+  background: #9c6849;
+}
 html.dark .rpg-hp-bar {
   background: var(--bg-surface3);
   border-color: var(--border-base);
@@ -36,9 +44,9 @@ html.dark .rpg-badge {
   color: var(--text-secondary);
 }
 html.dark .rpg-badge-gold {
-  background: #1e1a0a;
-  border-color: #c49800;
-  color: #ffc800;
+  background: #30271f;
+  border-color: #a77a4f;
+  color: #f0c995;
 }
 html.dark .rpg-divider {
   opacity: 0.4;
@@ -95,7 +103,7 @@ html.dark .dm-text-primary { color: var(--text-primary) !important; }
 .dm-text-secondary { color: #6b7280; }
 html.dark .dm-text-secondary { color: var(--text-secondary) !important; }
 
-.dm-text-muted { color: #9ca3af; }
+.dm-text-muted { color: #655b50; }
 html.dark .dm-text-muted { color: var(--text-muted) !important; }
 
 /* ── Shadow utility ── */

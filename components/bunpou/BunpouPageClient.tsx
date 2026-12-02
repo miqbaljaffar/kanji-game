@@ -167,7 +167,7 @@ export function BunpouDictionaryPage() {
                 setSelectedCategory("ALL");
                 setCurrentPage(1);
               }}
-              className="rpg-btn-gold px-5 py-2.5 touch-manipulation font-black text-xs"
+              className="rpg-btn-primary px-5 py-2.5 touch-manipulation font-black text-xs"
             >
               Reset Filter
             </button>

@@ -34,16 +34,16 @@ const pressStart2P = Press_Start_2P({
 ───────────────────────────────────────── */
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://kanjimocha.vercel.app";
 const SITE_NAME = "KanjiMocha";
-const TITLE = "KanjiMocha — Belajar Kanji & Bunpou Bahasa Jepang";
+const TITLE = "KanjiMocha | Belajar Kanji dan Bunpou Bahasa Jepang";
 const DESCRIPTION =
-  "Platform belajar Bahasa Jepang interaktif untuk JLPT N5, N4 & N3. Game kuis, Ensiklopedia Kanji 1 & 2+ Karakter, dan Kamus Tata Bahasa Bunpou lengkap!";
+  "Kuis bahasa Jepang dan ensiklopedia kanji serta bunpou untuk level JLPT N5, N4, dan N3.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
 
   title: {
     default: TITLE,
-    template: `%s — ${SITE_NAME}`,
+    template: `%s | ${SITE_NAME}`,
   },
   description: DESCRIPTION,
   keywords: [
@@ -80,7 +80,7 @@ export const metadata: Metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "KanjiMocha — Belajar Kanji & Bunpou Bahasa Jepang",
+        alt: "KanjiMocha, belajar kanji dan bunpou bahasa Jepang",
       },
     ],
   },
@@ -129,8 +129,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 5,
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#58cc02" },
-    { media: "(prefers-color-scheme: dark)",  color: "#46a302" },
+    { media: "(prefers-color-scheme: light)", color: "#f6f1e7" },
+    { media: "(prefers-color-scheme: dark)",  color: "#171411" },
   ],
 };
 

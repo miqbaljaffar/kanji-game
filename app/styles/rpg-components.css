@@ -23,7 +23,7 @@
     border-radius: 12px;
   }
 
-  /* ── Buttons — Duolingo 3D press style ── */
+  /* ── Buttons ── */
   .rpg-btn {
     background: #ffffff;
     border: 2px solid #e5e7eb;
@@ -31,7 +31,7 @@
     border-radius: 12px;
     color: #3c3c3c;
     font-weight: 800;
-    min-height: 36px;
+    min-height: 44px;
     transition: transform 0.08s ease, border-bottom-width 0.08s ease, background 0.1s ease;
     cursor: pointer;
   }
@@ -46,40 +46,39 @@
   }
   .rpg-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
-  /* Green — primary CTA (Duolingo signature) */
-  .rpg-btn-gold {
-    background: #58cc02;
-    border: 2px solid #58cc02;
-    border-bottom: 4px solid #46a302;
+  .rpg-btn-primary {
+    background: #6b3f25;
+    border: 2px solid #6b3f25;
+    border-bottom: 4px solid #4a2a19;
     border-radius: 12px;
     color: #ffffff;
     font-weight: 900;
-    min-height: 36px;
+    min-height: 44px;
     transition: transform 0.08s ease, border-bottom-width 0.08s ease, background 0.1s ease;
     cursor: pointer;
   }
-  .rpg-btn-gold:hover:not(:disabled) {
-    background: #61de02;
+  .rpg-btn-primary:hover:not(:disabled) {
+    background: #5c351f;
   }
-  .rpg-btn-gold:active:not(:disabled) {
+  .rpg-btn-primary:active:not(:disabled) {
     transform: translateY(4px);
     border-bottom-width: 0px;
   }
-  .rpg-btn-gold:disabled { opacity: 0.45; cursor: not-allowed; }
+  .rpg-btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
 
   /* Red / danger */
   .rpg-btn-red {
-    background: #ff4b4b;
-    border: 2px solid #ff4b4b;
-    border-bottom: 4px solid #cc0000;
+    background: #9f3b2e;
+    border: 2px solid #9f3b2e;
+    border-bottom: 4px solid #67261f;
     border-radius: 12px;
     color: #ffffff;
     font-weight: 800;
-    min-height: 36px;
+    min-height: 44px;
     transition: transform 0.08s ease, border-bottom-width 0.08s ease;
     cursor: pointer;
   }
-  .rpg-btn-red:hover:not(:disabled) { background: #ff6060; }
+  .rpg-btn-red:hover:not(:disabled) { background: #b34a3b; }
   .rpg-btn-red:active:not(:disabled) {
     transform: translateY(4px);
     border-bottom-width: 0px;
@@ -87,17 +86,17 @@
 
   /* Blue — secondary */
   .rpg-btn-green {
-    background: #1cb0f6;
-    border: 2px solid #1cb0f6;
-    border-bottom: 4px solid #0490c8;
+    background: #2f6b57;
+    border: 2px solid #2f6b57;
+    border-bottom: 4px solid #1d4739;
     border-radius: 12px;
     color: #ffffff;
     font-weight: 800;
-    min-height: 36px;
+    min-height: 44px;
     transition: transform 0.08s ease, border-bottom-width 0.08s ease;
     cursor: pointer;
   }
-  .rpg-btn-green:hover:not(:disabled) { background: #32bef8; }
+  .rpg-btn-green:hover:not(:disabled) { background: #397c64; }
   .rpg-btn-green:active:not(:disabled) {
     transform: translateY(4px);
     border-bottom-width: 0px;
@@ -165,16 +164,6 @@
     animation: cardEnter 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 
-  /* ── Cursor blink ── */
-  .rpg-cursor::after {
-    content: '▶';
-    display: inline-block;
-    margin-left: 4px;
-    animation: cursorBlink 1s step-end infinite;
-    color: #58cc02;
-    font-size: 0.75em;
-  }
-
   /* ── Badges ── */
   .rpg-badge {
     background: #f3f4f6;
@@ -204,20 +193,10 @@
   /* ── Divider ── */
   .rpg-divider {
     height: 2px;
-    background: linear-gradient(90deg, transparent, #58cc02 20%, #ffc800 50%, #1cb0f6 80%, transparent);
+    background: linear-gradient(90deg, transparent, #8b5a3c 20%, #d29a55 50%, #8b5a3c 80%, transparent);
     margin: 12px 0;
     border-radius: 999px;
     opacity: 0.6;
-  }
-
-  /* ── Glow pulse — green CTA ── */
-  .rpg-glow-gold {
-    animation: glowPulse 2s ease-in-out infinite;
-  }
-
-  /* ── Torch glow (repurposed as accent glow) ── */
-  .rpg-torch-glow {
-    animation: glowPulse 1.8s ease-in-out infinite alternate;
   }
 
   /* ── Corner decorations — subtle colored dots ── */
@@ -259,7 +238,7 @@
 
   /* Tetap izinkan transition kritis (button press, progress bar) */
   .rpg-btn,
-  .rpg-btn-gold,
+  .rpg-btn-primary,
   .rpg-btn-red,
   .rpg-btn-green {
     transition: none !important;
@@ -270,15 +249,21 @@
    FOCUS VISIBLE — keyboard navigation
 ───────────────────────────────────────── */
 :focus-visible {
-  outline: 3px solid #1cb0f6;
+  outline: 3px solid #1f2937;
   outline-offset: 2px;
+  box-shadow: 0 0 0 2px #ffffff;
   border-radius: 4px;
 }
 
 button:focus-visible,
 a:focus-visible,
 [role="button"]:focus-visible {
-  outline: 3px solid #1cb0f6;
+  outline: 3px solid #1f2937;
   outline-offset: 3px;
+}
+
+html.dark :focus-visible {
+  outline-color: #ffffff;
+  box-shadow: 0 0 0 2px #171411;
 }
 

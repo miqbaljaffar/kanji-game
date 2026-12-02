@@ -85,7 +85,7 @@ export function HomeScreen({ onStart, storedStats }: HomeScreenProps) {
   };
 
   return (
-    <main
+    <section
       className="relative z-10 min-h-dvh flex flex-col items-center justify-center px-3 sm:px-6 xl:px-8 py-10"
       aria-label="Halaman utama KanjiMocha"
     >
@@ -98,16 +98,7 @@ export function HomeScreen({ onStart, storedStats }: HomeScreenProps) {
         </div>
         <div className="flex items-center justify-center gap-2 mb-2">
           <span className="text-3xl sm:text-5xl" aria-hidden="true">🎌</span>
-          <h1
-            className="text-3xl sm:text-5xl md:text-6xl xl:text-7xl font-black tracking-tight leading-tight"
-            style={{
-              background: "linear-gradient(135deg, #58cc02 0%, #1cb0f6 50%, #ce82ff 100%)",
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent",
-              backgroundClip: "text",
-              filter: "drop-shadow(0 2px 4px rgba(0,0,0,0.12))",
-            }}
-          >
+          <h1 className="text-3xl sm:text-5xl md:text-6xl xl:text-7xl font-black tracking-tight leading-tight text-[#6b3f25] dark:text-[#e3b98d]">
             KanjiMocha
           </h1>
         </div>
@@ -355,7 +346,7 @@ export function HomeScreen({ onStart, storedStats }: HomeScreenProps) {
                   onClick={() => selectedLevel && selectedMode && selectedDiff && onStart(selectedLevel, selectedMode, selectedDiff)}
                   disabled={!selectedLevel || !selectedMode || !selectedDiff}
                   aria-label="Mulai permainan"
-                  className="rpg-btn-gold w-full py-4 text-sm sm:text-base font-black touch-manipulation rpg-glow-gold rounded-xl"
+                  className="rpg-btn-primary w-full py-4 text-sm sm:text-base font-black touch-manipulation rounded-xl"
                 >
                   🚀 MULAI BELAJAR!
                 </button>
@@ -370,6 +361,6 @@ export function HomeScreen({ onStart, storedStats }: HomeScreenProps) {
           KanjiMocha · Belajar Bahasa Jepang
         </p>
       </footer>
-    </main>
+    </section>
   );
 }

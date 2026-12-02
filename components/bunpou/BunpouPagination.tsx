@@ -52,7 +52,7 @@ export function BunpouPagination({
             disabled={currentPage === 1}
             aria-label="Halaman sebelumnya"
             className={clsx(
-              "rpg-btn px-3.5 py-2.5 text-xs touch-manipulation min-h-[40px] font-black",
+              "rpg-btn px-3.5 py-2.5 text-xs touch-manipulation min-h-11 font-black",
               currentPage === 1 && "opacity-40 cursor-not-allowed"
             )}
           >◀ Prev</button>
@@ -92,7 +92,7 @@ export function BunpouPagination({
             disabled={currentPage === totalPages}
             aria-label="Halaman berikutnya"
             className={clsx(
-              "rpg-btn px-3.5 py-2.5 text-xs touch-manipulation min-h-[40px] font-black",
+              "rpg-btn px-3.5 py-2.5 text-xs touch-manipulation min-h-11 font-black",
               currentPage === totalPages && "opacity-40 cursor-not-allowed"
             )}
           >Next ▶</button>
@@ -106,7 +106,7 @@ export function BunpouPagination({
           value={itemsPerPage}
           onChange={(e) => onItemsPerPageChange(Number(e.target.value))}
           aria-label="Jumlah pola per halaman"
-          className="px-3 py-2 text-xs font-black outline-none cursor-pointer min-h-[36px] dm-text-primary"
+          className="px-3 py-2 text-xs font-black cursor-pointer min-h-11 dm-text-primary"
           style={{
             background: "var(--bg-surface2, #f9fafb)",
             border: "2px solid var(--border-base, #e5e7eb)",

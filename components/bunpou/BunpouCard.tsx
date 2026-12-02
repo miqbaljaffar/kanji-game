@@ -19,8 +19,7 @@ export function BunpouCard({ entry, onSelect }: BunpouCardProps) {
   const [isPlayingAudio, setIsPlayingAudio] = useState(false);
   const lv = LEVEL_STYLE[entry.level as "N5" | "N4" | "N3"] ?? LEVEL_STYLE.N5;
 
-  const playTTS = (e: React.MouseEvent) => {
-    e.stopPropagation();
+  const playTTS = () => {
     if (typeof window !== "undefined" && "speechSynthesis" in window && entry.exampleSentences.length > 0) {
       window.speechSynthesis.cancel();
       const utterance = new SpeechSynthesisUtterance(entry.exampleSentences[0].japanese);
@@ -34,13 +33,8 @@ export function BunpouCard({ entry, onSelect }: BunpouCardProps) {
   };
 
   return (
-    <div
-      onClick={() => onSelect(entry)}
-      role="button"
-      tabIndex={0}
-      onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onSelect(entry); } }}
-      aria-label={`Lihat detail pola bunpou ${entry.pattern} — ${entry.meaning}`}
-      className={clsx("group", "bunpou-card-" + entry.level.toLowerCase(), "relative flex flex-col justify-between p-4 sm:p-5 cursor-pointer transition-all duration-200 hover:-translate-y-1 active:translate-y-0.5 touch-manipulation overflow-hidden card-enter")}
+    <article
+      className={clsx("group", "bunpou-card-" + entry.level.toLowerCase(), "relative flex flex-col justify-between p-4 sm:p-5 transition-all duration-200 overflow-hidden card-enter")}
       style={{
         border: `2px solid ${lv.border}`,
         borderBottom: `4px solid ${lv.bottom}`,
@@ -101,7 +95,7 @@ export function BunpouCard({ entry, onSelect }: BunpouCardProps) {
             onClick={playTTS}
             aria-label={isPlayingAudio ? "Sedang memutar contoh kalimat" : `Putar contoh kalimat ${entry.pattern}`}
             className={clsx(
-              "bunpou-tts-idle w-9 h-9 flex items-center justify-center text-sm transition-all cursor-pointer shrink-0 active:scale-90 touch-manipulation rounded-xl",
+              "bunpou-tts-idle min-w-11 min-h-11 flex items-center justify-center text-sm transition-all cursor-pointer shrink-0 active:scale-90 touch-manipulation rounded-xl",
             )}
             style={isPlayingAudio ? {
               background: "#fff8d6",
@@ -118,7 +112,8 @@ export function BunpouCard({ entry, onSelect }: BunpouCardProps) {
         )}
       </div>
 
-      {/* Pattern */}
+      <button type="button" onClick={() => onSelect(entry)} aria-label={`Lihat detail pola bunpou ${entry.pattern}, ${entry.meaning}`}
+        className="flex flex-col flex-1 w-full text-left bg-transparent border-0 p-0 cursor-pointer touch-manipulation">
       <div className="my-1 space-y-1">
         <div
           className="bunpou-title text-xl sm:text-2xl font-black text-slate-800 group-hover:text-green-600 transition-colors leading-snug"
@@ -149,6 +144,7 @@ export function BunpouCard({ entry, onSelect }: BunpouCardProps) {
           DETAIL 📝
         </span>
       </div>
-    </div>
+      </button>
+      </article>
   );
 }

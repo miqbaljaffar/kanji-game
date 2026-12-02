@@ -4,6 +4,7 @@ import Image from "next/image";
 import { GameStats, JlptLevel } from "@/types";
 import { Mascot } from "./Mascot";
 import clsx from "clsx";
+import { useModalAccessibility } from "@/hooks/useModalAccessibility";
 
 interface ResultScreenProps {
   stats: GameStats;
@@ -64,6 +65,7 @@ export function ResultScreen({ stats, level, highScore, onPlayAgain, onHome }: R
     setShowThankYou(true);
     setTimeout(() => setShowThankYou(false), 3500);
   };
+  const donationDialogRef = useModalAccessibility(handleCloseDonation, isDonationOpen);
 
   const statValues: Record<string, string | number> = {
     correct:  stats.correct,
@@ -92,7 +94,7 @@ export function ResultScreen({ stats, level, highScore, onPlayAgain, onHome }: R
 
       <div className="relative z-10 min-h-dvh flex flex-col items-center justify-center p-4 sm:p-6 xl:p-8 max-w-lg xl:max-w-xl mx-auto">
         {/* Maskot */}
-        <div className="mb-4 animate-bounce-soft">
+        <div className="mb-4">
           <Mascot state={stats.accuracy >= 50 ? "correct" : "wrong"} />
         </div>
 
@@ -176,7 +178,7 @@ export function ResultScreen({ stats, level, highScore, onPlayAgain, onHome }: R
           {/* Action Buttons */}
           <div className="flex flex-col xl:flex-row gap-2.5">
             <button onClick={onPlayAgain} aria-label="Main lagi dari awal"
-              className="rpg-btn-gold xl:flex-1 w-full py-4 sm:py-5 touch-manipulation rpg-glow-gold rounded-xl font-black text-base">
+              className="rpg-btn-primary xl:flex-1 w-full py-4 sm:py-5 touch-manipulation rounded-xl font-black text-base">
               🚀 Main Lagi!
             </button>
             <div className="grid grid-cols-2 xl:flex gap-2.5 xl:flex-1">
@@ -197,12 +199,13 @@ export function ResultScreen({ stats, level, highScore, onPlayAgain, onHome }: R
       {/* ── MODAL DONASI ── */}
       {isDonationOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
-          <div className="dm-modal-content relative p-4 sm:p-5 max-w-sm w-full max-h-[90svh] overflow-y-auto animate-bounce-pop rpg-scroll"
+          <div ref={donationDialogRef} role="dialog" aria-modal="true" aria-labelledby="donation-title" tabIndex={-1}
+            className="dm-modal-content relative p-4 sm:p-5 max-w-sm w-full max-h-[90svh] overflow-y-auto animate-bounce-pop rpg-scroll"
             style={{ borderRadius: 20, boxShadow: "0 8px 40px rgba(0,0,0,0.3)", border: "2px solid", borderBottom: "6px solid" }}>
             <button onClick={handleCloseDonation} aria-label="Tutup modal donasi"
-              className="rpg-btn-red absolute top-3 right-3 w-8 h-8 flex items-center justify-center text-xs font-black rounded-lg">✕</button>
+              className="rpg-btn-red absolute top-3 right-3 min-w-11 min-h-11 flex items-center justify-center text-xs font-black rounded-lg">✕</button>
             <div className="text-center mt-2">
-              <h3 className="text-sm sm:text-base font-black text-amber-700 dark:text-amber-400 mb-1">💖 Dukung Kami!</h3>
+              <h3 id="donation-title" className="text-sm sm:text-base font-black text-amber-700 dark:text-amber-400 mb-1">💖 Dukung Kami!</h3>
               <div className="rpg-divider my-2" />
               <p className="text-xs font-bold dm-text-secondary mb-4 leading-relaxed">
                 Scan QRIS di bawah untuk donasi seikhlasnya. Dukunganmu sangat berarti!
@@ -211,7 +214,7 @@ export function ResultScreen({ stats, level, highScore, onPlayAgain, onHome }: R
                 style={{ border: "3px solid #ffc800", borderRadius: 12, aspectRatio: "1", maxHeight: "clamp(140px, 40vh, 260px)", width: "100%" }}>
                 <Image src="/images/qris.jpeg" alt="QRIS untuk donasi" fill className="object-contain" />
               </div>
-              <button onClick={handleCloseDonation} className="rpg-btn-gold w-full py-3.5 touch-manipulation font-black text-sm rounded-xl">
+              <button onClick={handleCloseDonation} className="rpg-btn-primary w-full py-3.5 touch-manipulation font-black text-sm rounded-xl">
                 Tutup &amp; Selesai
               </button>
             </div>

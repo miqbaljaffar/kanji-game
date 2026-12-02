@@ -4,12 +4,12 @@ import { KanjiDictionaryPage } from "../../components/kanji/KanjiPageClient";
 export const metadata: Metadata = {
   title: "Ensiklopedia Kanji",
   description:
-    "Kamus kanji lengkap JLPT N5, N4 & N3 — termasuk kanji 1 karakter & majemuk (2+ karakter). Dilengkapi bacaan, arti, onyomi, kunyomi, dan contoh kalimat.",
+    "Pelajari kanji JLPT N5 hingga N3 melalui bacaan, arti, dan contoh yang tersedia di KanjiMocha.",
   alternates: { canonical: "/kanji" },
   openGraph: {
-    title: "Ensiklopedia Kanji — KanjiMocha",
+    title: "Ensiklopedia Kanji | KanjiMocha",
     description:
-      "Kamus kanji lengkap JLPT N5, N4 & N3 dengan bacaan, arti, dan contoh kalimat.",
+      "Bacaan, arti, dan contoh kanji JLPT N5 hingga N3.",
     url: "/kanji",
   },
 };

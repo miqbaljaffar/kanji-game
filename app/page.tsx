@@ -12,8 +12,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 /**
- * Komponen wrapper dengan animasi transisi antar screen.
- * Setiap perpindahan gameState memicu exit → enter transition.
+ * Ganti layar hanya ketika status permainan berubah.
  */
 function AnimatedScreen({
   stateKey,
@@ -170,7 +169,7 @@ export default function Home() {
       </div>
 
       {/* ── Game States dengan Animated Transition ── */}
-      <main id="main-content" aria-label="Konten permainan">
+      <main id="main-content" aria-label="Konten permainan" tabIndex={-1}>
         <AnimatedScreen stateKey={gameState}>
           <>
             {gameState === "home" && (

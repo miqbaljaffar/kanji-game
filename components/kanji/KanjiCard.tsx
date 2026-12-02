@@ -22,8 +22,7 @@ export function KanjiCard({ entry, onSelect }: KanjiCardProps) {
   const isLongCompound = entry.kanjiCount >= 3;
   const lv = LEVEL_STYLE[entry.level as "N5" | "N4" | "N3"] ?? LEVEL_STYLE.N5;
 
-  const playTTS = (e: React.MouseEvent) => {
-    e.stopPropagation();
+  const playTTS = () => {
     if (typeof window !== "undefined" && "speechSynthesis" in window) {
       window.speechSynthesis.cancel();
       const utterance = new SpeechSynthesisUtterance(entry.kanji);
@@ -37,13 +36,8 @@ export function KanjiCard({ entry, onSelect }: KanjiCardProps) {
   };
 
   return (
-    <div
-      onClick={() => onSelect(entry)}
-      role="button"
-      tabIndex={0}
-      onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onSelect(entry); } }}
-      aria-label={`Lihat detail kanji ${entry.kanji} — ${entry.arti}`}
-      className={clsx("group", "kanji-card-" + entry.level.toLowerCase(), "relative flex flex-col justify-between p-3 sm:p-4 cursor-pointer transition-all duration-200 hover:-translate-y-1 active:translate-y-0.5 touch-manipulation overflow-hidden card-enter")}
+    <article
+      className={clsx("group", "kanji-card-" + entry.level.toLowerCase(), "relative flex flex-col justify-between p-3 sm:p-4 transition-all duration-200 overflow-hidden card-enter")}
       style={{
         border: `2px solid ${lv.border}`,
         borderBottom: `4px solid ${lv.bottom}`,
@@ -127,7 +121,7 @@ export function KanjiCard({ entry, onSelect }: KanjiCardProps) {
           onClick={playTTS}
           aria-label={isPlayingAudio ? `Sedang memutar pengucapan ${entry.kanji}` : `Putar pengucapan ${entry.kanji}`}
           className={clsx(
-            "kanji-tts-idle w-9 h-9 flex items-center justify-center text-sm transition-all cursor-pointer shrink-0 active:scale-90 touch-manipulation rounded-xl",
+            "kanji-tts-idle min-w-11 min-h-11 flex items-center justify-center text-sm transition-all cursor-pointer shrink-0 active:scale-90 touch-manipulation rounded-xl",
             isPlayingAudio
               ? "scale-110"
               : ""
@@ -146,7 +140,8 @@ export function KanjiCard({ entry, onSelect }: KanjiCardProps) {
         </button>
       </div>
 
-      {/* Main Kanji */}
+      <button type="button" onClick={() => onSelect(entry)} aria-label={`Lihat detail kanji ${entry.kanji}, ${entry.arti}`}
+        className="flex flex-col flex-1 w-full text-left bg-transparent border-0 p-0 cursor-pointer touch-manipulation">
       <div className="my-1 text-center min-h-[84px] sm:min-h-[96px] flex flex-col items-center justify-center">
         <div
           className={clsx(
@@ -212,6 +207,7 @@ export function KanjiCard({ entry, onSelect }: KanjiCardProps) {
           )}
         </div>
       </div>
-    </div>
+        </button>
+      </article>
   );
 }

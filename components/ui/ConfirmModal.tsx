@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { useModalAccessibility } from "@/hooks/useModalAccessibility";
 
 interface ConfirmModalProps {
   title?: string;
@@ -19,13 +20,17 @@ export function ConfirmModal({
   onConfirm,
   onCancel,
 }: ConfirmModalProps) {
+  const dialogRef = useModalAccessibility(onCancel);
+
   return (
     <div
+      ref={dialogRef}
       className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-[100] p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="confirm-title"
       aria-describedby="confirm-message"
+      tabIndex={-1}
     >
       <div
         className="dm-panel relative w-full p-4 sm:p-6 text-center animate-bounce-pop"

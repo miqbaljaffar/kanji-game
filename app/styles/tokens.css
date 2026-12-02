@@ -4,35 +4,6 @@
   --font-jp: var(--font-jp);
   --font-pixel: var(--font-pixel);
 
-  /* ══════════════════════════════════
-     DUOLINGO-INSPIRED COLOR PALETTE
-     Light, vibrant, playful
-  ══════════════════════════════════ */
-  --color-duo-bg:         #f7f7f7;
-  --color-duo-surface:    #ffffff;
-  --color-duo-surface2:   #f0fdf4;
-  --color-duo-border:     #e5e7eb;
-  --color-duo-green:      #58cc02;
-  --color-duo-green-dark: #46a302;
-  --color-duo-green-pale: #d7ffb8;
-  --color-duo-blue:       #1cb0f6;
-  --color-duo-blue-dark:  #0490c8;
-  --color-duo-blue-pale:  #ddf4ff;
-  --color-duo-yellow:     #ffc800;
-  --color-duo-yellow-dark:#c49800;
-  --color-duo-yellow-pale:#fff8d6;
-  --color-duo-red:        #ff4b4b;
-  --color-duo-red-dark:   #cc0000;
-  --color-duo-red-pale:   #ffe0e0;
-  --color-duo-purple:     #ce82ff;
-  --color-duo-purple-dark:#9c3fbf;
-  --color-duo-purple-pale:#f5e6ff;
-  --color-duo-orange:     #ff9600;
-  --color-duo-orange-dark:#cc7800;
-  --color-duo-text:       #3c3c3c;
-  --color-duo-text-soft:  #777777;
-  --color-duo-text-muted: #afafaf;
-
   /* ── Animations ── */
   --animate-slide-up:             slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   --animate-slide-down:           slideDown 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
@@ -232,38 +203,38 @@
    DESIGN TOKENS — Light (default)
 ───────────────────────────────────────── */
 :root {
-  --bg-page:         #f7f7f7;
-  --bg-surface:      #ffffff;
-  --bg-surface2:     #f9fafb;
-  --bg-surface3:     #f3f4f6;
-  --border-base:     #e5e7eb;
-  --border-strong:   #d1d5db;
-  --text-primary:    #3c3c3c;
-  --text-secondary:  #6b7280;
-  --text-muted:      #9ca3af;
+  --bg-page:         #f6f1e7;
+  --bg-surface:      #fffdf8;
+  --bg-surface2:     #f3ecdf;
+  --bg-surface3:     #e8dfd0;
+  --border-base:     #d5c9b8;
+  --border-strong:   #b6a58f;
+  --text-primary:    #302820;
+  --text-secondary:  #5d5145;
+  --text-muted:      #655b50;
   --shadow-card:     0 2px 8px rgba(0,0,0,0.06);
   --shadow-card-lg:  0 4px 20px rgba(0,0,0,0.10);
   /* Background gradient */
-  --bg-gradient:     linear-gradient(180deg, #e8f4fd 0%, #f0fdf4 45%, #fefce8 100%);
+  --bg-gradient:     #f6f1e7;
 }
 
 /* ─────────────────────────────────────────
    DESIGN TOKENS — Dark
 ───────────────────────────────────────── */
 html.dark {
-  --bg-page:         #0f1117;
-  --bg-surface:      #1a1d27;
-  --bg-surface2:     #22263a;
-  --bg-surface3:     #2a2f42;
-  --border-base:     #2e3347;
-  --border-strong:   #3d4463;
-  --text-primary:    #e8eaf0;
-  --text-secondary:  #9ba3c0;
-  --text-muted:      #5a6080;
+  --bg-page:         #171411;
+  --bg-surface:      #241e19;
+  --bg-surface2:     #30271f;
+  --bg-surface3:     #3c3026;
+  --border-base:     #4a3d31;
+  --border-strong:   #685744;
+  --text-primary:    #f4ede3;
+  --text-secondary:  #c1b19e;
+  --text-muted:      #a99783;
   --shadow-card:     0 2px 8px rgba(0,0,0,0.35);
   --shadow-card-lg:  0 4px 24px rgba(0,0,0,0.5);
   /* Background gradient — cool dark night sky */
-  --bg-gradient:     linear-gradient(180deg, #0d1b2a 0%, #0f1b1a 45%, #17150e 100%);
+  --bg-gradient:     #171411;
 }
 
 /* ─────────────────────────────────────────
@@ -281,9 +252,34 @@ html, body {
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
+html:not(.dark) .text-slate-400,
+html:not(.dark) .text-gray-400 {
+  color: var(--text-muted) !important;
+}
+
+html:not(.dark) .text-slate-500,
+html:not(.dark) .text-gray-500 {
+  color: var(--text-secondary) !important;
+}
+
 button {
-  outline: none !important;
   -webkit-tap-highlight-color: transparent;
+}
+
+button:not(:disabled),
+a[href],
+[role="button"],
+[role="tab"],
+[role="switch"],
+summary,
+select,
+label[for] {
+  cursor: pointer;
+}
+
+button:disabled,
+select:disabled {
+  cursor: not-allowed;
 }
 
 /* ─────────────────────────────────────────
@@ -303,5 +299,5 @@ button {
 .stagger-12 { animation-delay: 0.60s !important; }
 
 /* ─────────────────────────────────────────
-   DUOLINGO-STYLE COMPONENT CLASSES
+   RPG component classes
 ───────────────────────────────────────── */

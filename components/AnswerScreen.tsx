@@ -160,7 +160,7 @@ export function AnswerScreen({
     : "text-red-800 dark:text-red-300";
 
   return (
-    <main
+    <section
       className="relative z-10 flex flex-col min-h-dvh p-3 sm:p-5 xl:p-6 max-w-lg xl:max-w-2xl mx-auto overflow-x-hidden"
       aria-label="Layar penjelasan jawaban"
     >
@@ -247,13 +247,13 @@ export function AnswerScreen({
         <div className="dm-info-card relative p-4 text-center card-enter stagger-1"
           style={{ border: "2px solid", borderBottom: "4px solid" }}>
           <p className="text-xs font-black dm-text-muted uppercase tracking-[0.18em] mb-2">SOAL</p>
-          <h2
+          <h1
             className={clsx("font-black leading-tight dm-text-primary break-words",
               gameMode === "arti-to-kanji" ? "text-2xl sm:text-3xl"
               : gameMode === "bunpou"      ? "text-lg sm:text-xl"
               : "text-4xl sm:text-5xl")}
             style={{ fontFamily: isJpQ ? "var(--font-jp)" : "var(--font-body)" }}
-          >{display.main}</h2>
+          >{display.main}          </h1>
           {display.sub && <p className="text-xs font-bold dm-text-secondary mt-2">&ldquo;{display.sub}&rdquo;</p>}
         </div>
 
@@ -375,12 +375,12 @@ export function AnswerScreen({
         <button
           onClick={onNext}
           aria-label={questionIndex + 1 >= totalQuestions ? "Lihat hasil akhir" : "Lanjut ke soal berikutnya"}
-          className="rpg-btn-gold w-full py-4 sm:py-5 flex items-center justify-center gap-3 touch-manipulation rpg-glow-gold rounded-xl text-sm font-black"
+          className="rpg-btn-primary w-full py-4 sm:py-5 flex items-center justify-center gap-3 touch-manipulation rounded-xl text-sm font-black"
         >
           {questionIndex + 1 >= totalQuestions ? "🏆 Lihat Hasil" : "Soal Berikutnya"}
           <ChevronRight size={18} aria-hidden="true" />
         </button>
       </div>
-    </main>
+    </section>
   );
 }

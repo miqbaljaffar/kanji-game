@@ -94,7 +94,7 @@ export function GameScreen({
   }
 
   return (
-    <main
+    <section
       className="relative z-10 flex flex-col min-h-dvh p-3 sm:p-5 xl:p-6 max-w-lg xl:max-w-2xl mx-auto overflow-x-hidden"
       aria-label="Layar permainan"
     >
@@ -186,7 +186,7 @@ export function GameScreen({
             {display.prompt}
           </p>
 
-          <h2
+          <h1
             className={clsx(
               "font-black leading-tight dm-text-primary break-words w-full",
               gameMode === "arti-to-kanji" ? "text-3xl sm:text-4xl"
@@ -194,7 +194,7 @@ export function GameScreen({
               : "text-5xl sm:text-7xl",
             )}
             style={{ fontFamily: isJpQ ? "var(--font-jp)" : "var(--font-body)" }}
-          >{display.main}</h2>
+          >{display.main}          </h1>
 
           {display.sub && (
             <p className="text-xs sm:text-sm font-bold dm-text-secondary mt-3 px-2">
@@ -275,6 +275,6 @@ export function GameScreen({
           );
         })}
       </section>
-    </main>
+    </section>
   );
 }

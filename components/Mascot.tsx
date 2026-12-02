@@ -23,7 +23,7 @@ export function Mascot({ state }: MascotProps) {
       {state === "idle" && (
         <svg
           viewBox="0 0 32 32"
-          className="w-full h-full animate-bounce-soft"
+          className="w-full h-full"
           style={{ imageRendering: "pixelated" }}
           aria-hidden="true"
         >

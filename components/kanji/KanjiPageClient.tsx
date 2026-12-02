@@ -174,7 +174,7 @@ export function KanjiDictionaryPage() {
                 setSelectedType("ALL");
                 setCurrentPage(1);
               }}
-              className="rpg-btn-gold px-5 py-2.5 text-xs touch-manipulation font-black"
+              className="rpg-btn-primary px-5 py-2.5 text-xs touch-manipulation font-black"
             >
               Reset Filter
             </button>

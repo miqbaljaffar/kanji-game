@@ -2,7 +2,8 @@
 
 import { KanjiDictionaryEntry } from "@/types";
 import clsx from "clsx";
-import { useState, useEffect } from "react";
+import { useState } from "react";
+import { useModalAccessibility } from "@/hooks/useModalAccessibility";
 
 interface KanjiDetailModalProps {
   entry: KanjiDictionaryEntry | null;
@@ -18,12 +19,7 @@ const LEVEL_COLOR = {
 export function KanjiDetailModal({ entry, onClose }: KanjiDetailModalProps) {
   const [activeTab,       setActiveTab]       = useState<"breakdown" | "readings" | "sentence">("breakdown");
   const [isPlayingAudio,  setIsPlayingAudio]  = useState(false);
-
-  useEffect(() => {
-    const fn = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
-    window.addEventListener("keydown", fn);
-    return () => window.removeEventListener("keydown", fn);
-  }, [onClose]);
+  const dialogRef = useModalAccessibility(onClose, !!entry);
 
   if (!entry) return null;
 
@@ -51,10 +47,15 @@ export function KanjiDetailModal({ entry, onClose }: KanjiDetailModalProps) {
   return (
     <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-6 overflow-hidden">
       {/* Backdrop */}
-      <div className="fixed inset-0 bg-black/40 backdrop-blur-sm" onClick={onClose} />
+      <div className="fixed inset-0 bg-black/40 backdrop-blur-sm" aria-hidden="true" />
 
       {/* Modal */}
       <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="kanji-detail-title"
+        tabIndex={-1}
         className="relative w-full max-w-2xl rounded-t-2xl sm:rounded-2xl overflow-hidden z-10 flex flex-col max-h-[92svh] sm:max-h-[90svh] animate-slide-up sm:animate-fade-up rpg-scroll"
         style={{
           background: "#ffffff",
@@ -83,7 +84,7 @@ export function KanjiDetailModal({ entry, onClose }: KanjiDetailModalProps) {
           <button
             onClick={onClose}
             aria-label="Tutup detail kanji"
-            className="rpg-btn-red absolute top-3 right-3 sm:top-4 sm:right-4 w-9 h-9 flex items-center justify-center text-sm font-black z-10 touch-manipulation rounded-xl"
+            className="rpg-btn-red absolute top-3 right-3 sm:top-4 sm:right-4 min-w-11 min-h-11 flex items-center justify-center text-sm font-black z-10 touch-manipulation rounded-xl"
           >✕</button>
 
           <div className="flex flex-col sm:flex-row items-center gap-4 pr-10">
@@ -115,7 +116,7 @@ export function KanjiDetailModal({ entry, onClose }: KanjiDetailModalProps) {
                 onClick={playTTS}
                 aria-label={isPlayingAudio ? `Sedang memutar ${entry.kanji}` : `Putar pengucapan ${entry.kanji}`}
                 className={clsx(
-                  "px-3 py-2 text-xs font-black min-h-[36px] touch-manipulation rounded-lg transition-all",
+                  "px-3 py-2 text-xs font-black min-h-11 touch-manipulation rounded-lg transition-all",
                   isPlayingAudio ? "animate-pulse" : ""
                 )}
                 style={isPlayingAudio ? {
@@ -158,7 +159,7 @@ export function KanjiDetailModal({ entry, onClose }: KanjiDetailModalProps) {
                   </span>
                 )}
               </div>
-              <h2 className="text-xl sm:text-2xl font-black text-slate-800">
+              <h2 id="kanji-detail-title" className="text-xl sm:text-2xl font-black text-slate-800">
                 {entry.arti}
               </h2>
               <div className="flex flex-wrap items-center justify-center sm:justify-start gap-3 text-sm font-bold">
@@ -386,7 +387,7 @@ export function KanjiDetailModal({ entry, onClose }: KanjiDetailModalProps) {
                           window.speechSynthesis.speak(u);
                         }
                       }}
-                      className="rpg-btn px-2.5 py-2 text-xs min-h-[36px] touch-manipulation font-black"
+                      className="rpg-btn px-2.5 py-2 text-xs min-h-11 touch-manipulation font-black"
                       aria-label="Putar contoh kalimat"
                     >🔊 Putar</button>
                   </div>
