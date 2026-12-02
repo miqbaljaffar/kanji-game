@@ -1,7 +1,5 @@
 "use client";
 
-import clsx from "clsx";
-
 interface KanjiFilterBarProps {
   searchQuery: string;
   onSearchChange: (q: string) => void;

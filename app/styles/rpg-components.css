@@ -1,0 +1,284 @@
+@layer components {
+
+  /* ── Card / Panel ── */
+  .rpg-box {
+    background: #ffffff;
+    border: 2px solid #e5e7eb;
+    border-bottom: 4px solid #d1d5db;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    border-radius: 16px;
+  }
+
+  .rpg-box-gold {
+    background: #fffef0;
+    border: 2px solid #ffc800;
+    border-bottom: 4px solid #c49800;
+    box-shadow: 0 2px 12px rgba(255,200,0,0.18);
+    border-radius: 16px;
+  }
+
+  .rpg-box-dark {
+    background: #f3f4f6;
+    border: 2px solid #d1d5db;
+    border-radius: 12px;
+  }
+
+  /* ── Buttons — Duolingo 3D press style ── */
+  .rpg-btn {
+    background: #ffffff;
+    border: 2px solid #e5e7eb;
+    border-bottom: 4px solid #d1d5db;
+    border-radius: 12px;
+    color: #3c3c3c;
+    font-weight: 800;
+    min-height: 36px;
+    transition: transform 0.08s ease, border-bottom-width 0.08s ease, background 0.1s ease;
+    cursor: pointer;
+  }
+  .rpg-btn:hover:not(:disabled) {
+    background: #f9fafb;
+    border-color: #c9cdd4;
+    border-bottom-color: #b0b5bd;
+  }
+  .rpg-btn:active:not(:disabled) {
+    transform: translateY(4px);
+    border-bottom-width: 0px;
+  }
+  .rpg-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  /* Green — primary CTA (Duolingo signature) */
+  .rpg-btn-gold {
+    background: #58cc02;
+    border: 2px solid #58cc02;
+    border-bottom: 4px solid #46a302;
+    border-radius: 12px;
+    color: #ffffff;
+    font-weight: 900;
+    min-height: 36px;
+    transition: transform 0.08s ease, border-bottom-width 0.08s ease, background 0.1s ease;
+    cursor: pointer;
+  }
+  .rpg-btn-gold:hover:not(:disabled) {
+    background: #61de02;
+  }
+  .rpg-btn-gold:active:not(:disabled) {
+    transform: translateY(4px);
+    border-bottom-width: 0px;
+  }
+  .rpg-btn-gold:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  /* Red / danger */
+  .rpg-btn-red {
+    background: #ff4b4b;
+    border: 2px solid #ff4b4b;
+    border-bottom: 4px solid #cc0000;
+    border-radius: 12px;
+    color: #ffffff;
+    font-weight: 800;
+    min-height: 36px;
+    transition: transform 0.08s ease, border-bottom-width 0.08s ease;
+    cursor: pointer;
+  }
+  .rpg-btn-red:hover:not(:disabled) { background: #ff6060; }
+  .rpg-btn-red:active:not(:disabled) {
+    transform: translateY(4px);
+    border-bottom-width: 0px;
+  }
+
+  /* Blue — secondary */
+  .rpg-btn-green {
+    background: #1cb0f6;
+    border: 2px solid #1cb0f6;
+    border-bottom: 4px solid #0490c8;
+    border-radius: 12px;
+    color: #ffffff;
+    font-weight: 800;
+    min-height: 36px;
+    transition: transform 0.08s ease, border-bottom-width 0.08s ease;
+    cursor: pointer;
+  }
+  .rpg-btn-green:hover:not(:disabled) { background: #32bef8; }
+  .rpg-btn-green:active:not(:disabled) {
+    transform: translateY(4px);
+    border-bottom-width: 0px;
+  }
+
+  /* ── Answer states ── */
+  .rpg-answer-correct {
+    background: #d7ffb8 !important;
+    border-color: #58cc02 !important;
+    border-bottom-color: #46a302 !important;
+    color: #2a7000 !important;
+    box-shadow: 0 4px 0 #46a302 !important;
+    animation: answerCorrect 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards !important;
+  }
+
+  .rpg-answer-wrong {
+    background: #ffe0e0 !important;
+    border-color: #ff4b4b !important;
+    border-bottom-color: #cc0000 !important;
+    color: #880000 !important;
+    box-shadow: 0 4px 0 #cc0000 !important;
+    animation: answerWrong 0.4s ease-in-out forwards !important;
+  }
+
+  /* ── Progress / HP Bar ── */
+  .rpg-hp-bar {
+    height: 14px;
+    background: #e5e7eb;
+    border: 2px solid #d1d5db;
+    border-radius: 999px;
+    overflow: hidden;
+    position: relative;
+  }
+  .rpg-hp-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.4s ease;
+    position: relative;
+  }
+  .rpg-hp-fill::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 4px;
+    right: 4px;
+    height: 3px;
+    background: rgba(255,255,255,0.55);
+    border-radius: 999px;
+  }
+  .rpg-hp-fill-new {
+    animation: hpFill 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  /* ── Screen transitions ── */
+  .screen-enter {
+    animation: screenEnter 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  .screen-exit {
+    animation: screenExit 0.25s cubic-bezier(0.7, 0, 0.84, 0) forwards;
+  }
+
+  /* ── Card stagger ── */
+  .card-enter {
+    opacity: 0;
+    animation: cardEnter 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  /* ── Cursor blink ── */
+  .rpg-cursor::after {
+    content: '▶';
+    display: inline-block;
+    margin-left: 4px;
+    animation: cursorBlink 1s step-end infinite;
+    color: #58cc02;
+    font-size: 0.75em;
+  }
+
+  /* ── Badges ── */
+  .rpg-badge {
+    background: #f3f4f6;
+    border: 2px solid #d1d5db;
+    border-radius: 999px;
+    color: #6b7280;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    display: inline-block;
+  }
+  .rpg-badge-gold {
+    background: #fff8d6;
+    border: 2px solid #ffc800;
+    border-radius: 999px;
+    color: #a07000;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    display: inline-block;
+  }
+
+  /* ── Divider ── */
+  .rpg-divider {
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #58cc02 20%, #ffc800 50%, #1cb0f6 80%, transparent);
+    margin: 12px 0;
+    border-radius: 999px;
+    opacity: 0.6;
+  }
+
+  /* ── Glow pulse — green CTA ── */
+  .rpg-glow-gold {
+    animation: glowPulse 2s ease-in-out infinite;
+  }
+
+  /* ── Torch glow (repurposed as accent glow) ── */
+  .rpg-torch-glow {
+    animation: glowPulse 1.8s ease-in-out infinite alternate;
+  }
+
+  /* ── Corner decorations — subtle colored dots ── */
+  .rpg-corner {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-color: #ffc800;
+    border-style: solid;
+    pointer-events: none;
+    border-radius: 2px;
+  }
+  .rpg-corner-tl { top: 4px; left: 4px;  border-width: 2px 0 0 2px; }
+  .rpg-corner-tr { top: 4px; right: 4px; border-width: 2px 2px 0 0; }
+  .rpg-corner-bl { bottom: 4px; left: 4px;  border-width: 0 0 2px 2px; }
+  .rpg-corner-br { bottom: 4px; right: 4px; border-width: 0 2px 2px 0; }
+
+  /* ── Scrollbar ── */
+  .rpg-scroll::-webkit-scrollbar { width: 6px; }
+  .rpg-scroll::-webkit-scrollbar-track { background: #f3f4f6; }
+  .rpg-scroll::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 999px; }
+  .rpg-scroll::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
+}
+
+/* ─────────────────────────────────────────
+   ACCESSIBILITY: prefers-reduced-motion
+   Matikan semua animasi CSS bagi user yang
+   mengaktifkan "Reduce Motion" di OS mereka.
+───────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* Tetap izinkan transition kritis (button press, progress bar) */
+  .rpg-btn,
+  .rpg-btn-gold,
+  .rpg-btn-red,
+  .rpg-btn-green {
+    transition: none !important;
+  }
+}
+
+/* ─────────────────────────────────────────
+   FOCUS VISIBLE — keyboard navigation
+───────────────────────────────────────── */
+:focus-visible {
+  outline: 3px solid #1cb0f6;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+button:focus-visible,
+a:focus-visible,
+[role="button"]:focus-visible {
+  outline: 3px solid #1cb0f6;
+  outline-offset: 3px;
+}
+

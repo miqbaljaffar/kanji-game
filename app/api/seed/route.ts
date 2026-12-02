@@ -3,7 +3,7 @@ import { prisma } from '@/lib/prisma';
 import { kanjiData } from '@/data/kanji';
 import { bunpouData } from '@/data/bunpou';
 
-export async function GET() {
+export async function POST() {
   try {
     // 1. Memasukkan data Kanji dari file hardcode ke Database
     const kanjiInsert = await prisma.kanji.createMany({
@@ -14,6 +14,7 @@ export async function GET() {
         romaji: k.romaji,
         arti: k.arti,
         category: k.category,
+        level: k.level,
       })),
       skipDuplicates: true, // Jika data dengan ID yang sama sudah ada, akan dilewati agar tidak error
     });
@@ -26,6 +27,7 @@ export async function GET() {
         translation: b.translation,
         options: b.options, // Array langsung didukung oleh PostgreSQL
         correctOption: b.correctOption,
+        level: b.level,
       })),
       skipDuplicates: true,
     });

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo, useEffect, useRef } from "react";
+import { useState, useMemo, useRef } from "react";
 import Link from "next/link";
 import { kanjiDictionaryData } from "@/data/kanjiDictionary";
 import { KanjiDictionaryEntry } from "@/types";
@@ -28,8 +28,6 @@ export function KanjiDictionaryPage() {
   const containerRef = useRef<HTMLDivElement>(null);
   const [currentPage,   setCurrentPage]   = useState(1);
   const [itemsPerPage,  setItemsPerPage]  = useState(12);
-
-  useEffect(() => { setCurrentPage(1); }, [searchQuery, selectedLevel, selectedType, itemsPerPage]);
 
   const stats = useMemo(() => ({
     total:    kanjiDictionaryData.length,
@@ -133,11 +131,11 @@ export function KanjiDictionaryPage() {
         {/* ── Filter Bar ── */}
         <KanjiFilterBar
           searchQuery={searchQuery}
-          onSearchChange={setSearchQuery}
+          onSearchChange={(query) => { setSearchQuery(query); setCurrentPage(1); }}
           selectedLevel={selectedLevel}
-          onLevelChange={setSelectedLevel}
+          onLevelChange={(level) => { setSelectedLevel(level); setCurrentPage(1); }}
           selectedType={selectedType}
-          onTypeChange={setSelectedType}
+          onTypeChange={(type) => { setSelectedType(type); setCurrentPage(1); }}
           totalResults={filteredKanji.length}
         />
 
@@ -158,7 +156,7 @@ export function KanjiDictionaryPage() {
               totalItems={filteredKanji.length}
               itemsPerPage={itemsPerPage}
               onPageChange={handlePageChange}
-              onItemsPerPageChange={setItemsPerPage}
+              onItemsPerPageChange={(size) => { setItemsPerPage(size); setCurrentPage(1); }}
             />
           </>
         ) : (
@@ -170,7 +168,12 @@ export function KanjiDictionaryPage() {
               Coba kata kunci lain atau sesuaikan filter level.
             </p>
             <button
-              onClick={() => { setSearchQuery(""); setSelectedLevel("ALL"); setSelectedType("ALL"); }}
+              onClick={() => {
+                setSearchQuery("");
+                setSelectedLevel("ALL");
+                setSelectedType("ALL");
+                setCurrentPage(1);
+              }}
               className="rpg-btn-gold px-5 py-2.5 text-xs touch-manipulation font-black"
             >
               Reset Filter

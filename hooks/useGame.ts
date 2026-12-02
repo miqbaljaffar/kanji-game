@@ -87,19 +87,6 @@ export function useGame() {
     startTimeRef.current = Date.now();
   }, [generateQuestion]);
 
-  const nextQuestion = useCallback(() => {
-    const nextIndex = questionIndex + 1;
-    if (nextIndex >= QUESTIONS_PER_GAME) {
-      setGameState("result");
-      return;
-    }
-    setQuestionIndex(nextIndex);
-    setAnswerState("idle");
-    setSelectedIndex(null);
-    setTimeLeft(QUESTION_TIME[difficulty]);
-    setCurrentQuestion(generateQuestion(questionPool, nextIndex, gameMode, selectedLevel));
-  }, [questionIndex, questionPool, difficulty, gameMode, selectedLevel, generateQuestion]);
-
   const handleAnswer = useCallback((selectedIdx: number) => {
     if (answerState !== "idle" || !currentQuestion) return;
 
@@ -170,7 +157,7 @@ export function useGame() {
 
   const nextQuestionFromAnswer = useCallback(() => {
     const nextIndex = questionIndex + 1;
-    if (nextIndex >= QUESTIONS_PER_GAME) {
+    if (nextIndex >= questionPool.length) {
       setGameState("result");
       return;
     }
@@ -182,7 +169,7 @@ export function useGame() {
     setGameState("playing");
   }, [questionIndex, questionPool, difficulty, gameMode, selectedLevel, generateQuestion]);
 
-  const totalQuestions = Math.min(QUESTIONS_PER_GAME, questionPool.length);
+  const totalQuestions = questionPool.length;
   const timeRatio = timeLeft / QUESTION_TIME[difficulty];
 
   return {

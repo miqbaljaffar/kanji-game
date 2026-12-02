@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback, useEffect } from "react";
+import { useCallback, useSyncExternalStore } from "react";
 import { GameMode, Difficulty, JlptLevel } from "@/types";
 
 export interface GameSession {
@@ -29,6 +29,7 @@ export interface StoredStats {
 }
 
 const STORAGE_KEY = "kanjimocha_stats_v2";
+const CHANGE_EVENT = "kanjimocha-stats-change";
 const MAX_SESSIONS = 10;
 
 function getRank(accuracy: number): "S" | "A" | "B" | "C" {
@@ -50,34 +51,74 @@ const defaultStats: StoredStats = {
   lastPlayedDifficulty: null,
 };
 
+let cachedRaw: string | null | undefined;
+let cachedStats = defaultStats;
+let inMemoryStats: StoredStats | undefined;
+
 function loadFromStorage(): StoredStats {
   if (typeof window === "undefined") return defaultStats;
+  if (inMemoryStats) return inMemoryStats;
+
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return defaultStats;
+    if (raw === cachedRaw) return cachedStats;
+
+    cachedRaw = raw;
+    if (!raw) {
+      cachedStats = defaultStats;
+      return cachedStats;
+    }
+
     const parsed = JSON.parse(raw) as Partial<StoredStats>;
-    return { ...defaultStats, ...parsed };
-  } catch {
-    return defaultStats;
+    cachedStats = {
+      ...defaultStats,
+      ...parsed,
+      recentSessions: Array.isArray(parsed.recentSessions) ? parsed.recentSessions : [],
+    };
+  } catch (error) {
+    console.error("Gagal membaca statistik permainan:", error);
+    cachedRaw = undefined;
+    cachedStats = defaultStats;
   }
+
+  return cachedStats;
+}
+
+function subscribe(onChange: () => void): () => void {
+  const handleStorage = (event: StorageEvent) => {
+    if (event.key === STORAGE_KEY || event.key === null) {
+      inMemoryStats = undefined;
+      cachedRaw = undefined;
+      onChange();
+    }
+  };
+
+  window.addEventListener("storage", handleStorage);
+  window.addEventListener(CHANGE_EVENT, onChange);
+
+  return () => {
+    window.removeEventListener("storage", handleStorage);
+    window.removeEventListener(CHANGE_EVENT, onChange);
+  };
 }
 
 function saveToStorage(stats: StoredStats): void {
-  if (typeof window === "undefined") return;
+  inMemoryStats = stats;
+  cachedStats = stats;
+
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(stats));
-  } catch {
-    // quota exceeded or private mode — silently ignore
+    const raw = JSON.stringify(stats);
+    localStorage.setItem(STORAGE_KEY, raw);
+    cachedRaw = raw;
+  } catch (error) {
+    console.error("Gagal menyimpan statistik permainan:", error);
   }
+
+  window.dispatchEvent(new Event(CHANGE_EVENT));
 }
 
 export function useGameStats() {
-  const [storedStats, setStoredStats] = useState<StoredStats>(defaultStats);
-
-  // Hydrate from localStorage after mount (avoids SSR mismatch)
-  useEffect(() => {
-    setStoredStats(loadFromStorage());
-  }, []);
+  const storedStats = useSyncExternalStore(subscribe, loadFromStorage, () => defaultStats);
 
   /**
    * Call this when a game session ends to persist results.
@@ -92,37 +133,33 @@ export function useGameStats() {
     total: number,
     maxStreak: number,
   ) => {
-    setStoredStats((prev) => {
-      const session: GameSession = {
-        date: new Date().toISOString(),
-        level,
-        mode,
-        difficulty,
-        score,
-        accuracy,
-        correct,
-        total,
-        maxStreak,
-        rank: getRank(accuracy),
-      };
+    const session: GameSession = {
+      date: new Date().toISOString(),
+      level,
+      mode,
+      difficulty,
+      score,
+      accuracy,
+      correct,
+      total,
+      maxStreak,
+      rank: getRank(accuracy),
+    };
 
-      const updated: StoredStats = {
-        highScore: Math.max(prev.highScore, score),
-        bestStreak: Math.max(prev.bestStreak, maxStreak),
-        totalGamesPlayed: prev.totalGamesPlayed + 1,
-        totalCorrect: prev.totalCorrect + correct,
-        totalQuestions: prev.totalQuestions + total,
-        // newest first, cap at MAX_SESSIONS
-        recentSessions: [session, ...prev.recentSessions].slice(0, MAX_SESSIONS),
-        lastPlayedLevel: level,
-        lastPlayedMode: mode,
-        lastPlayedDifficulty: difficulty,
-      };
+    const updated: StoredStats = {
+      highScore: Math.max(storedStats.highScore, score),
+      bestStreak: Math.max(storedStats.bestStreak, maxStreak),
+      totalGamesPlayed: storedStats.totalGamesPlayed + 1,
+      totalCorrect: storedStats.totalCorrect + correct,
+      totalQuestions: storedStats.totalQuestions + total,
+      recentSessions: [session, ...storedStats.recentSessions].slice(0, MAX_SESSIONS),
+      lastPlayedLevel: level,
+      lastPlayedMode: mode,
+      lastPlayedDifficulty: difficulty,
+    };
 
-      saveToStorage(updated);
-      return updated;
-    });
-  }, []);
+    saveToStorage(updated);
+  }, [storedStats]);
 
   /** True if current score beats the stored high score. */
   const isNewHighScore = useCallback(

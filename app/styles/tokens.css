@@ -1,0 +1,307 @@
+@theme {
+  /* Hapus --font-display circular reference — tidak dipakai */
+  --font-body: var(--font-body);
+  --font-jp: var(--font-jp);
+  --font-pixel: var(--font-pixel);
+
+  /* ══════════════════════════════════
+     DUOLINGO-INSPIRED COLOR PALETTE
+     Light, vibrant, playful
+  ══════════════════════════════════ */
+  --color-duo-bg:         #f7f7f7;
+  --color-duo-surface:    #ffffff;
+  --color-duo-surface2:   #f0fdf4;
+  --color-duo-border:     #e5e7eb;
+  --color-duo-green:      #58cc02;
+  --color-duo-green-dark: #46a302;
+  --color-duo-green-pale: #d7ffb8;
+  --color-duo-blue:       #1cb0f6;
+  --color-duo-blue-dark:  #0490c8;
+  --color-duo-blue-pale:  #ddf4ff;
+  --color-duo-yellow:     #ffc800;
+  --color-duo-yellow-dark:#c49800;
+  --color-duo-yellow-pale:#fff8d6;
+  --color-duo-red:        #ff4b4b;
+  --color-duo-red-dark:   #cc0000;
+  --color-duo-red-pale:   #ffe0e0;
+  --color-duo-purple:     #ce82ff;
+  --color-duo-purple-dark:#9c3fbf;
+  --color-duo-purple-pale:#f5e6ff;
+  --color-duo-orange:     #ff9600;
+  --color-duo-orange-dark:#cc7800;
+  --color-duo-text:       #3c3c3c;
+  --color-duo-text-soft:  #777777;
+  --color-duo-text-muted: #afafaf;
+
+  /* ── Animations ── */
+  --animate-slide-up:             slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-slide-down:           slideDown 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-fade-up:              fadeUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-bounce-slow:          bounceSlow 2s ease-in-out infinite;
+  --animate-bounce-soft:          bounceSoft 3s ease-in-out infinite;
+  --animate-bounce-pop:           bouncePop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  --animate-shake:                shake 0.4s ease-in-out;
+  --animate-float-score:          floatScore 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-twinkle:              twinkle 2s ease-in-out infinite alternate;
+  --animate-twinkle-slow:         twinkle 3.5s ease-in-out infinite alternate;
+  --animate-twinkle-fast:         twinkle 1.2s ease-in-out infinite alternate;
+  --animate-float-pixel:          floatPixel 4s ease-in-out infinite alternate;
+  --animate-cursor-blink:         cursorBlink 1s step-end infinite;
+  --animate-hp-bar:               hpBar 1s ease-out forwards;
+  --animate-glow-pulse:           glowPulse 2s ease-in-out infinite;
+  --animate-victory-flash:        victoryFlash 0.4s ease-in-out 3;
+
+  --animate-screen-enter:         screenEnter 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-screen-exit:          screenExit 0.25s cubic-bezier(0.7, 0, 0.84, 0) forwards;
+  --animate-fade-in:              fadeIn 0.3s ease forwards;
+  --animate-fade-out:             fadeOut 0.2s ease forwards;
+
+  --animate-answer-correct:       answerCorrect 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  --animate-answer-wrong:         answerWrong 0.4s ease-in-out forwards;
+  --animate-glow-burst:           glowBurst 0.5s ease-out forwards;
+  --animate-hp-fill:              hpFill 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-combo-pop:            comboPop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  --animate-combo-fade:           comboFade 0.8s ease-out forwards;
+  --animate-confetti-fall:        confettiFall 1.2s ease-in forwards;
+  --animate-confetti-spin:        confettiSpin 1.2s linear forwards;
+  --animate-card-enter:           cardEnter 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-mascot-attack:        mascotAttack 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  --animate-float-bg:             floatBg 8s ease-in-out infinite alternate;
+  --animate-cloud-drift:          cloudDrift 18s ease-in-out infinite alternate;
+  --animate-pop-in:               popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+
+  /* ══════════════════════════════════
+     KEYFRAMES
+  ══════════════════════════════════ */
+  @keyframes slideUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to   { transform: translateY(0);    opacity: 1; }
+  }
+  @keyframes slideDown {
+    from { transform: translateY(-20px); opacity: 0; }
+    to   { transform: translateY(0);     opacity: 1; }
+  }
+  @keyframes fadeUp {
+    from { transform: translateY(30px); opacity: 0; }
+    to   { transform: translateY(0);    opacity: 1; }
+  }
+  @keyframes bounceSlow {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-8px); }
+  }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0) rotate(0); }
+    20%       { transform: translateX(-8px) rotate(-5deg); }
+    40%       { transform: translateX(8px)  rotate(5deg); }
+    60%       { transform: translateX(-5px) rotate(-3deg); }
+    80%       { transform: translateX(5px)  rotate(3deg); }
+  }
+  @keyframes bounceSoft {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-10px); }
+  }
+  @keyframes bouncePop {
+    0%   { transform: scale(0.8); opacity: 0; }
+    60%  { transform: scale(1.08); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  @keyframes floatScore {
+    0%   { transform: translateY(0)    scale(0.8); opacity: 0; }
+    20%  { transform: translateY(-10px) scale(1.2); opacity: 1; }
+    100% { transform: translateY(-55px) scale(1);   opacity: 0; }
+  }
+  @keyframes twinkle {
+    0%   { opacity: 0.3; transform: scale(0.8); }
+    100% { opacity: 1;   transform: scale(1.3); }
+  }
+  @keyframes floatPixel {
+    0%   { transform: translateY(0px)   rotate(0deg); }
+    100% { transform: translateY(-14px) rotate(8deg); }
+  }
+  @keyframes cursorBlink {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0; }
+  }
+  @keyframes hpBar {
+    from { width: 0%; }
+  }
+  @keyframes glowPulse {
+    0%, 100% { box-shadow: 0 4px 0 #46a302, 0 0 0 3px rgba(88,204,2,0.2); }
+    50%       { box-shadow: 0 4px 0 #46a302, 0 0 0 6px rgba(88,204,2,0.35); }
+  }
+  @keyframes victoryFlash {
+    0%, 100% { background-color: #ffffff; }
+    50%       { background-color: #d7ffb8; }
+  }
+  @keyframes screenEnter {
+    0%   { opacity: 0; transform: translateY(18px) scale(0.98); }
+    100% { opacity: 1; transform: translateY(0)    scale(1); }
+  }
+  @keyframes screenExit {
+    0%   { opacity: 1; transform: translateY(0)    scale(1); }
+    100% { opacity: 0; transform: translateY(-14px) scale(0.98); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @keyframes fadeOut {
+    from { opacity: 1; }
+    to   { opacity: 0; }
+  }
+  @keyframes answerCorrect {
+    0%   { transform: scale(1);    box-shadow: 0 4px 0 #46a302; }
+    30%  { transform: scale(1.05); box-shadow: 0 4px 0 #46a302, 0 0 24px rgba(88,204,2,0.5); }
+    60%  { transform: scale(0.98); }
+    100% { transform: scale(1.02); box-shadow: 0 4px 0 #46a302; }
+  }
+  @keyframes answerWrong {
+    0%   { transform: translateX(0); }
+    15%  { transform: translateX(-9px); }
+    35%  { transform: translateX(8px); }
+    55%  { transform: translateX(-5px); }
+    75%  { transform: translateX(4px); }
+    100% { transform: translateX(0); }
+  }
+  @keyframes glowBurst {
+    0%   { opacity: 1; transform: scale(0.5); }
+    60%  { opacity: 0.6; transform: scale(1.8); }
+    100% { opacity: 0; transform: scale(2.4); }
+  }
+  @keyframes hpFill {
+    from { width: 0%; opacity: 0.6; }
+    to   { opacity: 1; }
+  }
+  @keyframes comboPop {
+    0%   { transform: scale(0) rotate(-15deg); opacity: 0; }
+    50%  { transform: scale(1.2) rotate(5deg);  opacity: 1; }
+    100% { transform: scale(1) rotate(0deg);   opacity: 1; }
+  }
+  @keyframes comboFade {
+    0%   { opacity: 1; transform: translateY(0) scale(1); }
+    70%  { opacity: 1; transform: translateY(-8px) scale(1.05); }
+    100% { opacity: 0; transform: translateY(-20px) scale(0.9); }
+  }
+  @keyframes confettiFall {
+    0%   { transform: translateY(-20px) rotate(0deg);   opacity: 1; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0.2; }
+  }
+  @keyframes confettiSpin {
+    from { transform: rotate(0deg) scale(1); }
+    to   { transform: rotate(360deg) scale(0.5); }
+  }
+  @keyframes cardEnter {
+    0%   { opacity: 0; transform: translateY(20px) scale(0.95); }
+    100% { opacity: 1; transform: translateY(0)    scale(1); }
+  }
+  @keyframes mascotAttack {
+    0%   { transform: translateX(0)   scale(1); }
+    30%  { transform: translateX(8px) scale(1.08); }
+    60%  { transform: translateX(-3px) scale(0.97); }
+    100% { transform: translateX(0)   scale(1); }
+  }
+  @keyframes floatBg {
+    0%   { transform: translateY(0px); }
+    100% { transform: translateY(-8px); }
+  }
+  @keyframes cloudDrift {
+    0%   { transform: translateX(0px) translateY(0px); }
+    50%  { transform: translateX(15px) translateY(-5px); }
+    100% { transform: translateX(-8px) translateY(4px); }
+  }
+  @keyframes popIn {
+    0%   { transform: scale(0.7); opacity: 0; }
+    70%  { transform: scale(1.05); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+
+  @keyframes milestoneFlash {
+    0%   { opacity: 0; transform: scale(0.85); }
+    15%  { opacity: 1; transform: scale(1.04); }
+    80%  { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(0.95); }
+  }
+}
+
+/* ─────────────────────────────────────────
+   DESIGN TOKENS — Light (default)
+───────────────────────────────────────── */
+:root {
+  --bg-page:         #f7f7f7;
+  --bg-surface:      #ffffff;
+  --bg-surface2:     #f9fafb;
+  --bg-surface3:     #f3f4f6;
+  --border-base:     #e5e7eb;
+  --border-strong:   #d1d5db;
+  --text-primary:    #3c3c3c;
+  --text-secondary:  #6b7280;
+  --text-muted:      #9ca3af;
+  --shadow-card:     0 2px 8px rgba(0,0,0,0.06);
+  --shadow-card-lg:  0 4px 20px rgba(0,0,0,0.10);
+  /* Background gradient */
+  --bg-gradient:     linear-gradient(180deg, #e8f4fd 0%, #f0fdf4 45%, #fefce8 100%);
+}
+
+/* ─────────────────────────────────────────
+   DESIGN TOKENS — Dark
+───────────────────────────────────────── */
+html.dark {
+  --bg-page:         #0f1117;
+  --bg-surface:      #1a1d27;
+  --bg-surface2:     #22263a;
+  --bg-surface3:     #2a2f42;
+  --border-base:     #2e3347;
+  --border-strong:   #3d4463;
+  --text-primary:    #e8eaf0;
+  --text-secondary:  #9ba3c0;
+  --text-muted:      #5a6080;
+  --shadow-card:     0 2px 8px rgba(0,0,0,0.35);
+  --shadow-card-lg:  0 4px 24px rgba(0,0,0,0.5);
+  /* Background gradient — cool dark night sky */
+  --bg-gradient:     linear-gradient(180deg, #0d1b2a 0%, #0f1b1a 45%, #17150e 100%);
+}
+
+/* ─────────────────────────────────────────
+   BASE
+───────────────────────────────────────── */
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-page) !important;
+  color: var(--text-primary);
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+button {
+  outline: none !important;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ─────────────────────────────────────────
+   UTILITY: stagger delay helpers
+───────────────────────────────────────── */
+.stagger-1  { animation-delay: 0.05s !important; }
+.stagger-2  { animation-delay: 0.10s !important; }
+.stagger-3  { animation-delay: 0.15s !important; }
+.stagger-4  { animation-delay: 0.20s !important; }
+.stagger-5  { animation-delay: 0.25s !important; }
+.stagger-6  { animation-delay: 0.30s !important; }
+.stagger-7  { animation-delay: 0.35s !important; }
+.stagger-8  { animation-delay: 0.40s !important; }
+.stagger-9  { animation-delay: 0.45s !important; }
+.stagger-10 { animation-delay: 0.50s !important; }
+.stagger-11 { animation-delay: 0.55s !important; }
+.stagger-12 { animation-delay: 0.60s !important; }
+
+/* ─────────────────────────────────────────
+   DUOLINGO-STYLE COMPONENT CLASSES
+───────────────────────────────────────── */

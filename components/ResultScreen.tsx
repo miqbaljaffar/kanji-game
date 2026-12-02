@@ -1,14 +1,12 @@
 "use client";
 import { useState } from "react";
 import Image from "next/image";
-import { GameStats, GameMode, Difficulty, JlptLevel } from "@/types";
+import { GameStats, JlptLevel } from "@/types";
 import { Mascot } from "./Mascot";
 import clsx from "clsx";
 
 interface ResultScreenProps {
   stats: GameStats;
-  gameMode: GameMode;
-  difficulty: Difficulty;
   level: JlptLevel;
   highScore: number;
   onPlayAgain: () => void;
@@ -52,7 +50,7 @@ const CONFETTI_ITEMS  = Array.from({ length: CONFETTI_COUNT }, (_, i) => {
   };
 });
 
-export function ResultScreen({ stats, gameMode, difficulty, level, highScore, onPlayAgain, onHome }: ResultScreenProps) {
+export function ResultScreen({ stats, level, highScore, onPlayAgain, onHome }: ResultScreenProps) {
   const rank = getRankDetail(stats.accuracy);
   const lvl  = LEVEL_CFG[level];
   const [isDonationOpen, setIsDonationOpen] = useState(false);

@@ -212,8 +212,6 @@ export default function Home() {
             {gameState === "result" && (
               <ResultScreen
                 stats={stats}
-                gameMode={gameMode}
-                difficulty={difficulty}
                 level={selectedLevel}
                 highScore={storedStats.highScore}
                 onPlayAgain={() => startGame(selectedLevel, gameMode, difficulty)}

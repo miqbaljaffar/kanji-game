@@ -2,7 +2,7 @@
 
 ![KanjiMocha Banner](https://img.shields.io/badge/JLPT-N5%20%7C%20N4-blue?style=for-the-badge)
 ![JFT Basic A2](https://img.shields.io/badge/JFT-Basic%20A2-emerald?style=for-the-badge)
-![Next.js 15](https://img.shields.io/badge/Next.js-15-black?style=for-the-badge)
+![Next.js 16](https://img.shields.io/badge/Next.js-16-black?style=for-the-badge)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue?style=for-the-badge)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind-v4-cyan?style=for-the-badge)
 
@@ -56,7 +56,7 @@ Platform pembelajaran Bahasa Jepang interaktif modern berbasis web yang dirancan
 
 ## 🛠 Tech Stack
 
-- **Framework**: [Next.js 15](https://nextjs.org/) (App Router)
+- **Framework**: [Next.js 16](https://nextjs.org/) (App Router)
 - **Language**: [TypeScript](https://www.typescriptlang.org/)
 - **Styling**: [Tailwind CSS v4](https://tailwindcss.com/)
 - **State & Logic**: React 19 Hooks (`useState`, `useMemo`, `useEffect`, `useRef`)
@@ -69,19 +69,25 @@ Platform pembelajaran Bahasa Jepang interaktif modern berbasis web yang dirancan
 
 ### 1. Install Dependencies
 ```bash
-npm install
+pnpm install
 ```
 
-### 2. Jalankan Development Server
+### 2. Sinkronkan Skema Database
+Pastikan `DATABASE_URL` sudah tersedia di environment, lalu jalankan:
 ```bash
-npm run dev
+pnpm exec prisma db push
+```
+
+### 3. Jalankan Development Server
+```bash
+pnpm dev
 ```
 Buka [http://localhost:3000](http://localhost:3000) pada browser Anda.
 
-### 3. Build Production
+### 4. Build Production
 ```bash
-npm run build
-npm start
+pnpm build
+pnpm start
 ```
 
 ---
@@ -93,7 +99,8 @@ kanji-game/
 ├── app/
 │   ├── layout.tsx             # Root layout & font metadata
 │   ├── page.tsx               # Main page (Game & Navigation router)
-│   ├── globals.css            # Custom CSS animations & Tailwind styles
+│   ├── globals.css            # Imports Tailwind and stylesheets
+│   ├── styles/                # Split theme, component, and responsive CSS
 │   ├── kanji/
 │   │   └── page.tsx           # Halaman Ensiklopedia Kanji N5-N4
 │   └── bunpou/
@@ -114,11 +121,17 @@ kanji-game/
 │       ├── BunpouDetailModal.tsx  # Bottom sheet / Modal detail Bunpou
 │       └── BunpouPagination.tsx   # Paginasi Bunpou
 ├── data/
-│   ├── kanji.ts               # Database kosakata dasar JFT Basic A2
+│   ├── kanji.ts               # Quiz data entry point
+│   ├── kanji/                 # Kanji quiz data parts
 │   ├── kanjiDetails.ts        # Database detail Onyomi/Kunyomi
-│   ├── kanjiDictionary.ts     # Master Database Ensiklopedia Kanji N5-N4
-│   ├── bunpou.ts              # Database soal kuis Tata Bahasa
-│   └── bunpouDictionary.ts    # Master Database Ensiklopedia Bunpou N5-N4
+│   ├── kanjiDictionary.ts     # Kanji encyclopedia entry point
+│   ├── kanjiDictionary/       # Compound breakdown data parts
+│   ├── bunpou.ts              # Bunpou quiz data entry point
+│   ├── bunpou/                # Bunpou quiz data parts
+│   ├── bunpouDictionary.ts    # Bunpou encyclopedia entry point
+│   └── bunpouDictionary/      # Bunpou encyclopedia data parts
+├── lib/
+│   └── apiValidation.ts       # Shared API input validation
 ├── types/
 │   └── index.ts               # TypeScript interfaces & types definition
 └── README.md

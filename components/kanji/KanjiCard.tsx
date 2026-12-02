@@ -127,7 +127,7 @@ export function KanjiCard({ entry, onSelect }: KanjiCardProps) {
           onClick={playTTS}
           aria-label={isPlayingAudio ? `Sedang memutar pengucapan ${entry.kanji}` : `Putar pengucapan ${entry.kanji}`}
           className={clsx(
-            "w-9 h-9 flex items-center justify-center text-sm transition-all cursor-pointer shrink-0 active:scale-90 touch-manipulation rounded-xl",
+            "kanji-tts-idle w-9 h-9 flex items-center justify-center text-sm transition-all cursor-pointer shrink-0 active:scale-90 touch-manipulation rounded-xl",
             isPlayingAudio
               ? "scale-110"
               : ""
@@ -141,7 +141,6 @@ export function KanjiCard({ entry, onSelect }: KanjiCardProps) {
             border: "2px solid #e5e7eb",
             borderBottom: "3px solid #d1d5db",
           }}
-          className="kanji-tts-idle"
         >
           🔊
         </button>

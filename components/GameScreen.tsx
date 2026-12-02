@@ -1,5 +1,5 @@
 "use client";
-import { useMemo, useState, useEffect, useRef } from "react";
+import { useMemo, useState } from "react";
 import {
   QuizQuestion, AnswerState, GameStats, GameMode, Difficulty,
   KanjiEntry, KanaEntry,
@@ -58,17 +58,8 @@ export function GameScreen({
   showFloatingScore, floatingScoreValue, onAnswer, onExit,
 }: GameScreenProps) {
   const [isExitConfirmOpen, setIsExitConfirmOpen] = useState(false);
-  const [hpKey, setHpKey] = useState(0);
   const [mascotAttacking, setMascotAttacking] = useState(false);
   const [glowIdx, setGlowIdx] = useState<number | null>(null);
-  const prevQuestionRef = useRef<QuizQuestion | null>(null);
-
-  useEffect(() => {
-    if (prevQuestionRef.current !== question) {
-      prevQuestionRef.current = question;
-      setHpKey((k) => k + 1);
-    }
-  }, [question]);
 
   const display = useMemo(() => getQuestionDisplay(question, gameMode), [question, gameMode]);
 
@@ -148,7 +139,7 @@ export function GameScreen({
           {/* HP Bar (timer) */}
           <div className="rpg-hp-bar" role="progressbar" aria-label="Timer" aria-valuenow={Math.round(timeRatio*100)} aria-valuemin={0} aria-valuemax={100}>
             <div
-              key={`hp-${hpKey}`}
+              key={`hp-${questionIndex}`}
               className={clsx("rpg-hp-fill bg-gradient-to-r rpg-hp-fill-new", hpBarColor(timeRatio))}
               style={{ width: `${timeRatio * 100}%` }}
             />

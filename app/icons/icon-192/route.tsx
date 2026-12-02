@@ -1,9 +1,8 @@
 import { ImageResponse } from "next/og";
-import { NextRequest } from "next/server";
 
 export const runtime = "edge";
 
-export function GET(_req: NextRequest) {
+export function GET() {
   return new ImageResponse(
     (
       <div

@@ -1,0 +1,159 @@
+/* ─────────────────────────────────────────
+   RESPONSIVITAS HELPERS
+───────────────────────────────────────── */
+/* xs breakpoint — 400px (antara 320px dan sm:640px) */
+@media (min-width: 400px) {
+  .xs\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .xs\:flex-row { flex-direction: row; }
+  .xs\:items-center { align-items: center; }
+  .xs\:justify-between { justify-content: space-between; }
+  .xs\:self-auto { align-self: auto; }
+}
+
+/* Pastikan teks di dalam mode card tidak overflow di 320px */
+@media (max-width: 359px) {
+  .mode-label-jp { font-size: 10px !important; }
+  .mode-label-desc { display: none; }
+}
+
+/* ─────────────────────────────────────────
+   STICKY NAV DARK MODE
+───────────────────────────────────────── */
+/* Navbar sticky ensiklopedia — dark glass effect */
+html.dark .dm-game-header {
+  background: rgba(26, 29, 39, 0.96) !important;
+  border-color: var(--border-base) !important;
+  border-bottom-color: var(--border-strong) !important;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.5) !important;
+}
+
+/* ─────────────────────────────────────────
+   RESPONSIVITAS — 320px (iPhone SE, old)
+───────────────────────────────────────── */
+@media (max-width: 374px) {
+  /* GameScreen: score box lebih compact */
+  .dm-score-box {
+    padding: 4px 8px !important;
+  }
+
+  /* GameScreen header: kurangi gap */
+  .dm-game-header {
+    gap: 6px !important;
+    padding: 8px !important;
+  }
+
+  /* Timer text lebih kecil di 320px */
+  .dm-game-header .tabular-nums {
+    width: auto !important;
+    min-width: 16px;
+  }
+
+  /* AnswerScreen/GameScreen main padding */
+  main[aria-label="Layar permainan"],
+  main[aria-label="Layar penjelasan jawaban"] {
+    padding: 8px !important;
+  }
+
+  /* HomeScreen padding lebih tight */
+  main[aria-label="Halaman utama KanjiMocha"] {
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+  }
+
+  /* Mode cards: label JP lebih kecil */
+  .mode-label-jp {
+    font-size: 10px !important;
+  }
+
+  /* Mode desc — sembunyikan di layar sangat kecil */
+  .mode-label-desc {
+    display: none !important;
+  }
+
+  /* Difficulty cards lebih compact */
+  .diff-easy, .diff-medium, .diff-hard, .dm-diff-idle {
+    padding: 8px 4px !important;
+    min-height: 60px !important;
+  }
+
+  /* Skip stat cards overflow */
+  .stat-kosakata, .stat-kana, .stat-grammar, .stat-highscore {
+    padding: 6px 10px !important;
+  }
+
+  /* Encyclopedia link labels */
+  .ency-kanji, .ency-bunpou {
+    padding: 8px 10px !important;
+  }
+}
+
+/* ─────────────────────────────────────────
+   RESPONSIVITAS — 375px–639px (mobile normal)
+───────────────────────────────────────── */
+@media (min-width: 375px) and (max-width: 639px) {
+  /* GameScreen kotak soal — min height sedikit lebih besar */
+  .dm-question-box {
+    min-height: 160px !important;
+  }
+}
+
+/* ─────────────────────────────────────────
+   RESPONSIVITAS — 1280px–1439px (xl laptop)
+───────────────────────────────────────── */
+@media (min-width: 1280px) and (max-width: 1439px) {
+  /* Game screen di xl — tidak terlalu lebar */
+  main[aria-label="Layar permainan"],
+  main[aria-label="Layar penjelasan jawaban"] {
+    max-width: 760px !important;
+  }
+
+  /* HomeScreen — panel lebih lebar */
+  main[aria-label="Halaman utama KanjiMocha"] section[aria-label="Pilih mode permainan"] {
+    max-width: 720px !important;
+  }
+}
+
+/* ─────────────────────────────────────────
+   RESPONSIVITAS — 1440px+ (desktop lebar)
+───────────────────────────────────────── */
+@media (min-width: 1440px) {
+  /* Pastikan game screen punya max-width yang nyaman */
+  main[aria-label="Layar permainan"],
+  main[aria-label="Layar penjelasan jawaban"] {
+    max-width: 800px !important;
+  }
+
+  /* Result screen lebih lebar */
+  main[aria-label="Layar hasil permainan"] > div {
+    max-width: 540px !important;
+  }
+
+  /* HomeScreen panel lebih lebar */
+  main[aria-label="Halaman utama KanjiMocha"] section[aria-label="Pilih mode permainan"] {
+    max-width: 800px !important;
+  }
+
+  /* Ensiklopedia — lebih leluasa */
+  .max-w-7xl {
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+  }
+}
+
+/* ─────────────────────────────────────────
+   RESPONSIVITAS — 1920px+ (4K / ultrawide)
+───────────────────────────────────────── */
+@media (min-width: 1920px) {
+  .max-w-7xl {
+    max-width: 1600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  main[aria-label="Layar permainan"],
+  main[aria-label="Layar penjelasan jawaban"],
+  main[aria-label="Halaman utama KanjiMocha"] {
+    max-width: 900px !important;
+  }
+}
+

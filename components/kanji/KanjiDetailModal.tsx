@@ -29,7 +29,6 @@ export function KanjiDetailModal({ entry, onClose }: KanjiDetailModalProps) {
 
   const isSingle = entry.kanjiCount === 1;
   const isShortCompound = entry.kanjiCount === 2;
-  const isLongCompound = entry.kanjiCount >= 3;
   const lv = LEVEL_COLOR[entry.level as "N5" | "N4" | "N3"] ?? LEVEL_COLOR.N5;
 
   const playTTS = () => {

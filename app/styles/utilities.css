@@ -1,0 +1,191 @@
+/* ─────────────────────────────────────────
+   ACCESSIBILITY UTILITIES
+───────────────────────────────────────── */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.focus\:not-sr-only:focus {
+  position: static;
+  width: auto;
+  height: auto;
+  padding: revert;
+  margin: revert;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+}
+
+/* ─────────────────────────────────────────
+   XL DESKTOP — Layout utilities
+───────────────────────────────────────── */
+@media (min-width: 1280px) {
+  /* Game screens max-width expansion */
+  .xl-game-container {
+    max-width: 640px;
+  }
+
+  /* Side margin untuk konten yang terlalu sempit di desktop */
+  .xl-center-padded {
+    padding-left: max(2rem, calc(50vw - 640px));
+    padding-right: max(2rem, calc(50vw - 640px));
+  }
+
+  /* Ensure answer grid 4-col doesn't look stretched */
+  .rpg-btn {
+    min-height: 44px;
+  }
+}
+
+/* ─────────────────────────────────────────
+   LEVEL CARD DARK VARIANTS
+───────────────────────────────────────── */
+/* N5 — hijau */
+.lvl-N5 { background: #d7ffb8; border-color: #58cc02; border-bottom-color: #46a302; }
+html.dark .lvl-N5 { background: #0d2208 !important; border-color: #2a6b00 !important; border-bottom-color: #1f5000 !important; }
+
+/* N4 — biru */
+.lvl-N4 { background: #ddf4ff; border-color: #1cb0f6; border-bottom-color: #0490c8; }
+html.dark .lvl-N4 { background: #071828 !important; border-color: #0a5a80 !important; border-bottom-color: #074060 !important; }
+
+/* N3 — ungu */
+.lvl-N3 { background: #f3e8ff; border-color: #a855f7; border-bottom-color: #7e22ce; }
+html.dark .lvl-N3 { background: #140820 !important; border-color: #6a2c9a !important; border-bottom-color: #4a1a7a !important; }
+
+/* ── level text colors ── */
+.lvl-text-N5 { color: #2a7000; }
+html.dark .lvl-text-N5 { color: #7fff3a !important; }
+.lvl-text-N4 { color: #0c6b9e; }
+html.dark .lvl-text-N4 { color: #60d8ff !important; }
+.lvl-text-N3 { color: #6b21a8; }
+html.dark .lvl-text-N3 { color: #c880ff !important; }
+
+/* ─────────────────────────────────────────
+   MODE CARD DARK VARIANTS (index 0-7)
+───────────────────────────────────────── */
+.mode-0 { background: #ddf4ff; border-color: #1cb0f6; border-bottom-color: #1cb0f6; }
+html.dark .mode-0 { background: #071828 !important; border-color: #0a5a80 !important; border-bottom-color: #0a5a80 !important; }
+
+.mode-1 { background: #d7ffb8; border-color: #58cc02; border-bottom-color: #58cc02; }
+html.dark .mode-1 { background: #0d2208 !important; border-color: #2a6b00 !important; border-bottom-color: #2a6b00 !important; }
+
+.mode-2 { background: #fff8d6; border-color: #ffc800; border-bottom-color: #ffc800; }
+html.dark .mode-2 { background: #1a1400 !important; border-color: #a07000 !important; border-bottom-color: #a07000 !important; }
+
+.mode-3, .mode-4 { background: #f5e6ff; border-color: #ce82ff; border-bottom-color: #ce82ff; }
+html.dark .mode-3, html.dark .mode-4 { background: #140820 !important; border-color: #6a2c9a !important; border-bottom-color: #6a2c9a !important; }
+
+.mode-5 { background: #ddf4ff; border-color: #1cb0f6; border-bottom-color: #1cb0f6; }
+html.dark .mode-5 { background: #071828 !important; border-color: #0a5a80 !important; border-bottom-color: #0a5a80 !important; }
+
+.mode-6 { background: #fff3e0; border-color: #ff9600; border-bottom-color: #ff9600; }
+html.dark .mode-6 { background: #1a0e00 !important; border-color: #804a00 !important; border-bottom-color: #804a00 !important; }
+
+.mode-7 { background: #ffe0e0; border-color: #ff4b4b; border-bottom-color: #ff4b4b; }
+html.dark .mode-7 { background: #1a0808 !important; border-color: #8a2020 !important; border-bottom-color: #8a2020 !important; }
+
+/* ─────────────────────────────────────────
+   DIFFICULTY CARD DARK VARIANTS
+───────────────────────────────────────── */
+.diff-easy { background: #d7ffb8; border-color: #58cc02; border-bottom-color: #46a302; }
+html.dark .diff-easy { background: #0d2208 !important; border-color: #2a6b00 !important; border-bottom-color: #1f5000 !important; }
+.diff-text-easy { color: #2a7000; }
+html.dark .diff-text-easy { color: #7fff3a !important; }
+
+.diff-medium { background: #fff8d6; border-color: #ffc800; border-bottom-color: #c49800; }
+html.dark .diff-medium { background: #1a1400 !important; border-color: #a07000 !important; border-bottom-color: #7a5000 !important; }
+.diff-text-medium { color: #7a5a00; }
+html.dark .diff-text-medium { color: #ffd54f !important; }
+
+.diff-hard { background: #ffe0e0; border-color: #ff4b4b; border-bottom-color: #cc0000; }
+html.dark .diff-hard { background: #1a0808 !important; border-color: #8a2020 !important; border-bottom-color: #6a0000 !important; }
+.diff-text-hard { color: #880000; }
+html.dark .diff-text-hard { color: #ff8080 !important; }
+
+/* ─────────────────────────────────────────
+   ENCYCLOPEDIA LINK DARK VARIANTS
+───────────────────────────────────────── */
+.ency-kanji { background: #ddf4ff; border-color: #1cb0f6; border-bottom-color: #0490c8; }
+html.dark .ency-kanji { background: #071828 !important; border-color: #0a5a80 !important; border-bottom-color: #074060 !important; }
+.ency-text-kanji { color: #0c6b9e; }
+html.dark .ency-text-kanji { color: #60d8ff !important; }
+
+.ency-bunpou { background: #d7ffb8; border-color: #58cc02; border-bottom-color: #46a302; }
+html.dark .ency-bunpou { background: #0d2208 !important; border-color: #2a6b00 !important; border-bottom-color: #1f5000 !important; }
+.ency-text-bunpou { color: #2a7000; }
+html.dark .ency-text-bunpou { color: #7fff3a !important; }
+
+/* ─────────────────────────────────────────
+   STAT CARD DARK VARIANTS
+───────────────────────────────────────── */
+.stat-kosakata { background: #ddf4ff; border-color: #1cb0f6; border-bottom-color: #1cb0f6; }
+html.dark .stat-kosakata { background: #071828 !important; border-color: #0a5a80 !important; border-bottom-color: #0a5a80 !important; }
+.stat-text-kosakata { color: #0c6b9e; }
+html.dark .stat-text-kosakata { color: #60d8ff !important; }
+
+.stat-kana { background: #d7ffb8; border-color: #58cc02; border-bottom-color: #58cc02; }
+html.dark .stat-kana { background: #0d2208 !important; border-color: #2a6b00 !important; border-bottom-color: #2a6b00 !important; }
+.stat-text-kana { color: #2a7000; }
+html.dark .stat-text-kana { color: #7fff3a !important; }
+
+.stat-grammar { background: #fff8d6; border-color: #ffc800; border-bottom-color: #ffc800; }
+html.dark .stat-grammar { background: #1a1400 !important; border-color: #a07000 !important; border-bottom-color: #a07000 !important; }
+.stat-text-grammar { color: #7a5a00; }
+html.dark .stat-text-grammar { color: #ffd54f !important; }
+
+.stat-highscore { background: #fff3e0; border-color: #ff9600; border-bottom-color: #ff9600; }
+html.dark .stat-highscore { background: #1a0e00 !important; border-color: #804a00 !important; border-bottom-color: #804a00 !important; }
+.stat-text-highscore { color: #7a3200; }
+html.dark .stat-text-highscore { color: #ffb74d !important; }
+
+/* ─────────────────────────────────────────
+   RESULT STAT GRID DARK VARIANTS
+───────────────────────────────────────── */
+.result-benar { background: #d7ffb8; border-color: #58cc02; border-bottom-color: #58cc02; }
+html.dark .result-benar { background: #0d2208 !important; border-color: #2a6b00 !important; border-bottom-color: #2a6b00 !important; }
+.result-text-benar { color: #2a7000; }
+html.dark .result-text-benar { color: #7fff3a !important; }
+
+.result-salah { background: #ffe0e0; border-color: #ff4b4b; border-bottom-color: #ff4b4b; }
+html.dark .result-salah { background: #1a0808 !important; border-color: #8a2020 !important; border-bottom-color: #8a2020 !important; }
+.result-text-salah { color: #880000; }
+html.dark .result-text-salah { color: #ff8080 !important; }
+
+.result-akurasi { background: #ddf4ff; border-color: #1cb0f6; border-bottom-color: #1cb0f6; }
+html.dark .result-akurasi { background: #071828 !important; border-color: #0a5a80 !important; border-bottom-color: #0a5a80 !important; }
+.result-text-akurasi { color: #0c6b9e; }
+html.dark .result-text-akurasi { color: #60d8ff !important; }
+
+.result-combo { background: #f5e6ff; border-color: #ce82ff; border-bottom-color: #ce82ff; }
+html.dark .result-combo { background: #140820 !important; border-color: #6a2c9a !important; border-bottom-color: #6a2c9a !important; }
+.result-text-combo { color: #6b21a8; }
+html.dark .result-text-combo { color: #c880ff !important; }
+
+.result-skor { background: #fff8d6; border-color: #ffc800; border-bottom-color: #c49800; }
+html.dark .result-skor { background: #1a1400 !important; border-color: #a07000 !important; border-bottom-color: #7a5000 !important; }
+
+/* ─────────────────────────────────────────
+   ANSWER SCREEN STATUS DARK VARIANTS
+───────────────────────────────────────── */
+.status-correct { background: #d7ffb8; border-color: #58cc02; border-bottom-color: #58cc02; }
+html.dark .status-correct { background: #0d2208 !important; border-color: #2a6b00 !important; border-bottom-color: #2a6b00 !important; }
+
+.status-wrong { background: #ffe0e0; border-color: #ff4b4b; border-bottom-color: #ff4b4b; }
+html.dark .status-wrong { background: #1a0808 !important; border-color: #8a2020 !important; border-bottom-color: #8a2020 !important; }
+
+.status-timeout { background: #fff8d6; border-color: #ffc800; border-bottom-color: #c49800; }
+html.dark .status-timeout { background: #1a1400 !important; border-color: #a07000 !important; border-bottom-color: #7a5000 !important; }
+
+.answer-correct-box { background: #d7ffb8; border: 2px solid #58cc02; border-bottom: 4px solid #46a302; border-radius: 14px; }
+html.dark .answer-correct-box { background: #0d2208 !important; border-color: #2a6b00 !important; border-bottom-color: #1f5000 !important; }
+
+.answer-wrong-box { background: #ffe0e0; border: 2px solid #ff4b4b; border-bottom: 4px solid #cc0000; border-radius: 14px; }
+html.dark .answer-wrong-box { background: #1a0808 !important; border-color: #8a2020 !important; border-bottom-color: #6a0000 !important; }

@@ -1,0 +1,220 @@
+/* ─────────────────────────────────────────
+   FilterBar & Pagination — dark mode
+───────────────────────────────────────── */
+/* search input dark */
+html.dark input[type="text"] {
+  background: var(--bg-surface2) !important;
+  border-color: var(--border-base) !important;
+  color: var(--text-primary) !important;
+}
+html.dark input[type="text"]::placeholder {
+  color: var(--text-muted) !important;
+}
+html.dark input[type="text"]:focus {
+  border-color: #1cb0f6 !important;
+}
+
+/* select dark */
+html.dark select {
+  background: var(--bg-surface2) !important;
+  border-color: var(--border-base) !important;
+  color: var(--text-primary) !important;
+}
+
+/* filter bar container */
+html.dark .dm-panel input[type="text"],
+html.dark [class*="filter"] input {
+  background: var(--bg-surface2) !important;
+  color: var(--text-primary) !important;
+}
+
+/* pagination button unselected */
+html.dark [style*="#f3f4f6"] {
+  background: var(--bg-surface3) !important;
+  color: var(--text-secondary) !important;
+}
+
+/* filter chip unselected state */
+html.dark [style*="background: #f3f4f6"],
+html.dark [style*='background: "#f3f4f6"'] {
+  background: var(--bg-surface3) !important;
+  border-color: var(--border-base) !important;
+  color: var(--text-secondary) !important;
+}
+
+/* ─────────────────────────────────────────
+   CONFIRM MODAL — dark mode
+───────────────────────────────────────── */
+html.dark .fixed.inset-0 > [style*="#ffffff"] {
+  background: var(--bg-surface) !important;
+  border-color: var(--border-base) !important;
+}
+
+/* ─────────────────────────────────────────
+   DETAIL MODALS — Dark mode global overrides
+   Menargetkan inline styles yang masih hardcoded
+───────────────────────────────────────── */
+
+/* Modal container itself */
+html.dark .fixed.inset-0.z-50 [style*="#ffffff"][style*="max-w-2xl"],
+html.dark .fixed.inset-0.z-50 [style*="#ffffff"][style*="max-w-md"],
+html.dark .fixed.inset-0.z-50 [style*="#ffffff"][style*="max-w-sm"],
+html.dark .fixed.inset-0.z-50 [style*="#fffef0"] {
+  background: var(--bg-surface) !important;
+  border-color: var(--border-base) !important;
+}
+
+/* KanjiDetailModal — main modal bg */
+html.dark .fixed.inset-0.z-50 > div[style*="background: #ffffff"][style*="max-w-2xl"] {
+  background: var(--bg-surface) !important;
+  border-color: var(--border-base) !important;
+}
+
+/* Big kanji box putih */
+html.dark .fixed.inset-0.z-50 div[style*="background: #ffffff"][style*="3px solid"] {
+  background: var(--bg-surface) !important;
+}
+
+/* Tabs container */
+html.dark .fixed.inset-0.z-50 div[style*="background: #ffffff"][style*="border-bottom: 2px solid #f3f4f6"],
+html.dark .fixed.inset-0.z-50 div[style*="border-bottom: 2px solid #f3f4f6"][style*="background: #ffffff"] {
+  background: var(--bg-surface) !important;
+  border-bottom-color: var(--border-base) !important;
+}
+
+/* Tab content area */
+html.dark .fixed.inset-0.z-50 div[style*="background: #f9fafb"] {
+  background: var(--bg-surface2) !important;
+}
+
+/* Card-kanji dalam breakdown */
+html.dark .fixed.inset-0.z-50 div[style*="background: #ffffff"][style*="2px solid #e5e7eb"][style*="border-bottom: 3px solid #d1d5db"] {
+  background: var(--bg-surface) !important;
+  border-color: var(--border-base) !important;
+  border-bottom-color: var(--border-strong) !important;
+}
+
+/* Card-kanji 12 radius */
+html.dark .fixed.inset-0.z-50 div[style*="background: #ffffff"][style*="2px solid #e5e7eb"][style*="borderRadius: 12"],
+html.dark .fixed.inset-0.z-50 div[style*="background: #ffffff"][style*="border: 2px solid #e5e7eb"][style*="borderRadius: 12"] {
+  background: var(--bg-surface) !important;
+  border-color: var(--border-base) !important;
+}
+
+/* Kotak kanji besar dalam breakdown */
+html.dark .fixed.inset-0.z-50 div[style*="background: #fff8d6"][style*="2px solid #ffc800"][style*="borderRadius: 8"] {
+  background: #1a1400 !important;
+  border-color: #a07000 !important;
+}
+
+/* Biru box (bacaan kosakata, contoh kalimat) */
+html.dark .fixed.inset-0.z-50 div[style*="background: #ddf4ff"][style*="2px solid #1cb0f6"] {
+  background: #071828 !important;
+  border-color: #0a5a80 !important;
+}
+html.dark .fixed.inset-0.z-50 div[style*="background: #ddf4ff"][style*="border: 2px solid #1cb0f6"] {
+  background: #071828 !important;
+  border-color: #0a5a80 !important;
+}
+html.dark .fixed.inset-0.z-50 div[style*="background: #ddf4ff"][style*="1px solid #1cb0f6"] {
+  background: #071828 !important;
+  border-color: #0a5a80 !important;
+}
+
+/* Ungu box (onyomi) */
+html.dark .fixed.inset-0.z-50 div[style*="background: #f5e6ff"][style*="2px solid #ce82ff"],
+html.dark .fixed.inset-0.z-50 div[style*="background: #f5e6ff"][style*="border: 2px solid #ce82ff"] {
+  background: #140820 !important;
+  border-color: #6a2c9a !important;
+}
+
+/* Hijau box (kunyomi) */
+html.dark .fixed.inset-0.z-50 div[style*="background: #d7ffb8"][style*="2px solid #58cc02"],
+html.dark .fixed.inset-0.z-50 div[style*="background: #d7ffb8"][style*="border: 2px solid #58cc02"] {
+  background: #0d2208 !important;
+  border-color: #2a6b00 !important;
+}
+
+/* Kuning box (mnemonic, catatan) */
+html.dark .fixed.inset-0.z-50 div[style*="background: #fffef0"][style*="2px solid #ffc800"],
+html.dark .fixed.inset-0.z-50 div[style*="background: #fffef0"][style*="border: 2px solid #ffc800"],
+html.dark .fixed.inset-0.z-50 div[style*="background: #fffef0"][style*="1px solid #ffc800"],
+html.dark .fixed.inset-0.z-50 div[style*="background: #fffef0"][style*="border: 1px solid #ffc800"] {
+  background: #1a1400 !important;
+  border-color: #a07000 !important;
+}
+
+/* Footer modal */
+html.dark .fixed.inset-0.z-50 div[style*="borderTop: 2px solid #f3f4f6"][style*="background: #ffffff"],
+html.dark .fixed.inset-0.z-50 div[style*="border-top: 2px solid #f3f4f6"][style*="background: #ffffff"] {
+  background: var(--bg-surface) !important;
+  border-top-color: var(--border-base) !important;
+}
+
+/* Inner putih box dalam contoh kalimat */
+html.dark .fixed.inset-0.z-50 div[style*="background: #ffffff"][style*="borderRadius: 8"] {
+  background: var(--bg-surface2) !important;
+}
+
+/* Level header pale background */
+html.dark .fixed.inset-0.z-50 div[style*="background: #d7ffb8"][style*="borderBottom: 2px solid"],
+html.dark .fixed.inset-0.z-50 div[style*="background: #ddf4ff"][style*="borderBottom: 2px solid"],
+html.dark .fixed.inset-0.z-50 div[style*="background: #f3e8ff"][style*="borderBottom: 2px solid"] {
+  background: var(--bg-surface2) !important;
+}
+
+/* Hiragana label dalam header */
+html.dark .fixed.inset-0.z-50 div[style*="background: #f9fafb"][style*="1px solid #e5e7eb"] {
+  background: var(--bg-surface2) !important;
+  border-color: var(--border-base) !important;
+}
+
+/* Badge dalam modal */
+html.dark .fixed.inset-0.z-50 span[style*="background: #f5e6ff"][style*="1.5px solid #ce82ff"] {
+  background: #140820 !important; color: #c880ff !important; border-color: #6a2c9a !important;
+}
+html.dark .fixed.inset-0.z-50 span[style*="background: #fff8d6"][style*="1.5px solid #ffc800"] {
+  background: #1a1400 !important; color: #ffd54f !important; border-color: #a07000 !important;
+}
+html.dark .fixed.inset-0.z-50 span[style*="background: #fff8d6"][style*="1px solid #ffc800"] {
+  background: #1a1400 !important; color: #ffd54f !important; border-color: #a07000 !important;
+}
+
+/* Text colors dalam modal */
+html.dark .fixed.inset-0.z-50 .text-slate-800 { color: var(--text-primary) !important; }
+html.dark .fixed.inset-0.z-50 .text-slate-700 { color: var(--text-primary) !important; }
+html.dark .fixed.inset-0.z-50 .text-slate-600 { color: var(--text-secondary) !important; }
+html.dark .fixed.inset-0.z-50 .text-slate-500 { color: var(--text-secondary) !important; }
+html.dark .fixed.inset-0.z-50 .text-slate-400 { color: var(--text-muted) !important; }
+html.dark .fixed.inset-0.z-50 .text-blue-700 { color: #60d8ff !important; }
+html.dark .fixed.inset-0.z-50 .text-purple-700 { color: #c880ff !important; }
+html.dark .fixed.inset-0.z-50 .text-green-700 { color: #7fff3a !important; }
+html.dark .fixed.inset-0.z-50 .text-amber-600 { color: #ffd54f !important; }
+html.dark .fixed.inset-0.z-50 .text-amber-700 { color: #ffd54f !important; }
+html.dark .fixed.inset-0.z-50 .text-green-600 { color: #7fff3a !important; }
+html.dark .fixed.inset-0.z-50 .text-blue-600 { color: #60d8ff !important; }
+html.dark .fixed.inset-0.z-50 .text-purple-600 { color: #c880ff !important; }
+html.dark .fixed.inset-0.z-50 .text-purple-500 { color: #c880ff !important; }
+html.dark .fixed.inset-0.z-50 .text-green-500 { color: #7fff3a !important; }
+html.dark .fixed.inset-0.z-50 .text-blue-500 { color: #60d8ff !important; }
+
+/* Border colors dalam modal */
+html.dark .fixed.inset-0.z-50 .border-gray-100 { border-color: var(--border-base) !important; }
+html.dark .fixed.inset-0.z-50 .h-px.bg-green-200 { background: #166534 !important; }
+html.dark .fixed.inset-0.z-50 .h-px.bg-gray-100 { background: var(--border-base) !important; }
+
+/* Mobile handle */
+html.dark .fixed.inset-0.z-50 .bg-gray-200 { background: var(--border-strong) !important; }
+
+/* Active tab hijau */
+html.dark .fixed.inset-0.z-50 .bg-green-50 { background: #0d2208 !important; }
+
+/* ─────────────────────────────────────────
+   DASHBOARD (admin) — Dark mode minimal
+───────────────────────────────────────── */
+html.dark .bg-white { background: var(--bg-surface) !important; }
+html.dark .bg-gray-50 { background: var(--bg-surface2) !important; }
+html.dark .bg-gray-100 { background: var(--bg-surface3) !important; }
+html.dark .bg-gray-200 { background: var(--border-base) !important; }
+html.dark .text-slate-300 { color: var(--border-strong) !important; }
+

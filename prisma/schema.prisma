@@ -13,6 +13,7 @@ model Kanji {
   romaji    String?
   arti      String
   category  String   @default("A")
+  level     String   @default("N5")
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
@@ -23,6 +24,7 @@ model Bunpou {
   translation   String?
   options       String[]
   correctOption String
+  level         String   @default("N5")
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
 }

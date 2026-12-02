@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo, useEffect, useRef } from "react";
+import { useState, useMemo, useRef } from "react";
 import Link from "next/link";
 import { bunpouDictionaryData } from "@/data/bunpouDictionary";
 import { BunpouCategory, BunpouDictionaryEntry } from "@/types";
@@ -27,8 +27,6 @@ export function BunpouDictionaryPage() {
   const containerRef = useRef<HTMLDivElement>(null);
   const [currentPage,      setCurrentPage]      = useState(1);
   const [itemsPerPage,     setItemsPerPage]     = useState(12);
-
-  useEffect(() => { setCurrentPage(1); }, [searchQuery, selectedLevel, selectedCategory, itemsPerPage]);
 
   const stats = useMemo(() => ({
     total:    bunpouDictionaryData.length,
@@ -126,11 +124,11 @@ export function BunpouDictionaryPage() {
         {/* ── Filter Bar ── */}
         <BunpouFilterBar
           searchQuery={searchQuery}
-          onSearchChange={setSearchQuery}
+          onSearchChange={(query) => { setSearchQuery(query); setCurrentPage(1); }}
           selectedLevel={selectedLevel}
-          onLevelChange={setSelectedLevel}
+          onLevelChange={(level) => { setSelectedLevel(level); setCurrentPage(1); }}
           selectedCategory={selectedCategory}
-          onCategoryChange={setSelectedCategory}
+          onCategoryChange={(category) => { setSelectedCategory(category); setCurrentPage(1); }}
           totalResults={filteredBunpou.length}
         />
 
@@ -151,7 +149,7 @@ export function BunpouDictionaryPage() {
               totalItems={filteredBunpou.length}
               itemsPerPage={itemsPerPage}
               onPageChange={handlePageChange}
-              onItemsPerPageChange={setItemsPerPage}
+              onItemsPerPageChange={(size) => { setItemsPerPage(size); setCurrentPage(1); }}
             />
           </>
         ) : (
@@ -163,7 +161,12 @@ export function BunpouDictionaryPage() {
               Coba kata kunci lain atau sesuaikan filter.
             </p>
             <button
-              onClick={() => { setSearchQuery(""); setSelectedLevel("ALL"); setSelectedCategory("ALL"); }}
+              onClick={() => {
+                setSearchQuery("");
+                setSelectedLevel("ALL");
+                setSelectedCategory("ALL");
+                setCurrentPage(1);
+              }}
               className="rpg-btn-gold px-5 py-2.5 touch-manipulation font-black text-xs"
             >
               Reset Filter

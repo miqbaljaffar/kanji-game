@@ -74,6 +74,7 @@ export function AnswerScreen({
   const [isExitConfirmOpen, setIsExitConfirmOpen] = useState(false);
   const [fetchedDetails, setFetchedDetails] = useState<Record<string, { onyomi: string; kunyomi: string; mnemonic: string }>>({});
   const [loadingChars,   setLoadingChars]   = useState<Set<string>>(new Set());
+  const requestedDetailsRef = useRef(new Set<string>());
   const [showCombo,      setShowCombo]      = useState(false);
   const [showMilestone,  setShowMilestone]  = useState(false);
   const comboTimerRef     = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -124,7 +125,8 @@ export function AnswerScreen({
 
   useEffect(() => {
     kanjiChars.forEach(async (char) => {
-      if (kanjiDetails[char] || fetchedDetails[char]) return;
+      if (kanjiDetails[char] || requestedDetailsRef.current.has(char)) return;
+      requestedDetailsRef.current.add(char);
       setLoadingChars((prev) => new Set(prev).add(char));
       try {
         const res = await fetch(`https://kanjiapi.dev/v1/kanji/${encodeURIComponent(char)}`);
@@ -136,7 +138,10 @@ export function AnswerScreen({
           const mnemonic = `Arti: ${meanings}. Jumlah coretan: ${data.stroke_count}.`;
           setFetchedDetails((prev) => prev[char] ? prev : { ...prev, [char]: { onyomi, kunyomi, mnemonic } });
         }
-      } catch (err) { console.error("Gagal fetch kanji:", err); }
+      } catch (err) {
+        requestedDetailsRef.current.delete(char);
+        console.error("Gagal fetch kanji:", err);
+      }
       finally {
         setLoadingChars((prev) => { const s = new Set(prev); s.delete(char); return s; });
       }

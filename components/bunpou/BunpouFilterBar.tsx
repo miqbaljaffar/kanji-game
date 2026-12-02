@@ -1,7 +1,6 @@
 "use client";
 
 import { BunpouCategory } from "@/types";
-import clsx from "clsx";
 
 interface BunpouFilterBarProps {
   searchQuery: string;
